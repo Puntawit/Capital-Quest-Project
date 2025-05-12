@@ -1,0 +1,43 @@
+package Logic.Assets;
+
+
+
+import Logic.Player.Player;
+import Logic.Type.AssetsState;
+import Logic.Type.AssetsType;
+import Logic.Usage.Profitable;
+import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+
+public class Market extends BaseAssets implements Profitable{
+	
+	private int income;
+	
+	public Market(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3) {
+		super(AssetsType.MARKET, AssetsState.UN_CONSTRUCT, 4, 1000, new ImageView(), constructuctionButton, upgradeButton,
+				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
+		// TODO Auto-generated constructor stub
+		this.setIncome(200);
+		this.addImageLevel(imageLevel1); // finishConstructionImage from Pooh
+	}
+
+	@Override
+	public int getIncome() {
+		// TODO Auto-generated method stub
+		return income;
+	}
+
+	@Override
+	public void setIncome(int income) {
+		// TODO Auto-generated method stub
+		if (income < 0) income = 0;
+		this.income = income;
+	}
+
+	@Override
+	public void giveIncome() {
+		// TODO Auto-generated method stub
+		Player.setMoney(Player.getMoney() + this.getIncome());
+	}
+	
+}
