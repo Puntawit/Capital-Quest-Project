@@ -99,19 +99,14 @@ public class BaseAssets {
 	
 	// call after end day
 	public void updateConstructionState() {
-		if (this.getAssetsState() != AssetsState.UNDER_CONSTRUCT) return ;
-		
+		if (this.getAssetsState() != AssetsState.UNDER_CONSTRUCT) return ;		
+		this.setConstructionTime(this.getConstructionTime() - 1);
 		if (this.getConstructionTime() == 0) {
 			this.setAssetsState(AssetsState.FINISH_CONSTRUCT);
+			this.getCurrentImage().setVisible(false);
 			this.setCurrentImage(this.getImageLevel(1));
-			return ;
 		}
-		
-		this.setConstructionTime(this.getConstructionTime() - 1);
-		
 	}
-	
-	
 	
 	// getter and setter
 	public AssetsType getAssetsType() {

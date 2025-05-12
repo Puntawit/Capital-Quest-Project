@@ -85,7 +85,7 @@ public class GameController {
 		
 		// update player's money
 		GameController.giveDayCurrentMoney();
-		
+		GameController.setCurrentDay(GameController.getCurrentDay() + 1);
 		
 		if (GameController.getCurrentDay() >= GameController.getEND_DAY()) {
 			// update todays money

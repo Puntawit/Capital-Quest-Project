@@ -52,9 +52,12 @@ public class MainMap {
 	@FXML private ImageView lv1Factory;
 	@FXML private ImageView lv2Factory;
 	@FXML private ImageView lv3Factory;
+	
+	private boolean ch = false;
 
     @FXML
     public void initialize() {
+    	System.out.println(GameController.getAssets().get(AssetsType.FACTORY));
     	warningBox.setVisible(false);
     	warningLabel.setText("");
 //    	GameController.initAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, eiei, eiei, eiei);
@@ -73,7 +76,7 @@ public class MainMap {
     	constructfactorybutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.FACTORY)));
     	constructmarketbutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.MARKET)));
     	constructSanctuarybutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.SANCTUARY)));
-    	
+ 
     	render();
     	updateUI();
     }
@@ -121,7 +124,9 @@ public class MainMap {
     		// end game function
     		return ;
     	}
-    	initialize();
+    	render();
+    	updateDay();
+    	updateUI();
     }
     
     public ImageView CreateImage(String image) {

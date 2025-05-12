@@ -18,9 +18,9 @@
       <Button fx:id="upgradehousebutton" layoutX="145.0" layoutY="243.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" />
       <Button fx:id="acceleratehousebutton" layoutX="145.0" layoutY="243.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
       <Label layoutX="319.0" layoutY="164.0" text="factory" visible="false" />
-      <Button fx:id="constructfactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" />
-      <Button fx:id="upgradefactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" visible="false" />
-      <Button fx:id="acceleratefactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
+      <Button fx:id="constructfactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      <Button fx:id="upgradefactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" visible="false" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      <Button fx:id="acceleratefactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
       <Label layoutX="432.0" layoutY="234.0" text="market" visible="false" />
       <Button fx:id="constructmarketbutton" layoutX="394.0" layoutY="277.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" />
       <Button fx:id="acceleratemarketbutton" layoutX="394.0" layoutY="277.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
@@ -37,17 +37,20 @@
 	    </graphic> 
       </Button>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="101.0" layoutX="410.0" layoutY="8.0" stroke="BLACK" strokeType="INSIDE" width="184.0" />
-      <Label fx:id="moneyLabel" layoutX="431.0" layoutY="21.0" text="Money:" />
-      <Label fx:id="workerLabel" layoutX="430.0" layoutY="50.0" text="Worker:" />
-      <Label fx:id="toolLabel" layoutX="430.0" layoutY="77.0" text="Constution tool:" />
+	<Label fx:id="moneyLabel" layoutX="431.0" layoutY="21.0" text="Money:" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+	<Label fx:id="workerLabel" layoutX="430.0" layoutY="50.0" text="Worker:" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+	<Label fx:id="toolLabel" layoutX="430.0" layoutY="77.0" text="Construction Tool:" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+      
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="62.0" layoutX="14.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="152.0" />
-      <Label fx:id="dayLabel" layoutX="90.0" layoutY="21.0" text="Day:" />
-      <ImageView fitHeight="50.0" fitWidth="52.0" layoutX="25.0" layoutY="16.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="/sun.png" />
-         </image>
-      </ImageView>
-      <Button fx:id="EndDayButton" layoutX="90.0" layoutY="38.0" mnemonicParsing="false" onAction="#Endday" text="EndDay" />
+		<Label fx:id="dayLabel" layoutX="90.0" layoutY="21.0" text="Day:1" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+		<ImageView fitHeight="50.0" fitWidth="52.0" layoutX="25.0" layoutY="16.0" preserveRatio="true">
+		   <image>
+		      <Image url="/sun.png" />
+		   </image>
+		</ImageView>
+		<Button fx:id="EndDayButton" layoutX="90.0" layoutY="38.0" text="End Day" mnemonicParsing="false" style="-fx-font-weight: bold;" onAction="#Endday"/>
+      
+      
       <Button fx:id="assetDetail" layoutX="24.0" layoutY="357.0" mnemonicParsing="false" onAction="#SwitchSceneHandler" text="Asset Detail" />
       <Button fx:id="stockPage" layoutX="82.0" layoutY="299.0" mnemonicParsing="false" onAction="#SwitchSceneHandler" text="Visit Stock" />
       <Rectangle fx:id="warningBox" visible="false" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="30.0" layoutX="150.0" layoutY="350.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
@@ -59,17 +62,17 @@
       </ImageView>
       <ImageView fx:id="lv1Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="tool.png" />
+            <Image url="factory-level-1-nobg.png" />
          </image>
       </ImageView>
       <ImageView fx:id="lv2Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="gold.png" />
+            <Image url="factory-level-2.png" />
          </image>
       </ImageView>
       <ImageView fx:id="lv3Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="bitcoin.png" />
+            <Image url="factory-level-3.png" />
          </image>
       </ImageView>
       <ImageView fx:id="housePosition" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
