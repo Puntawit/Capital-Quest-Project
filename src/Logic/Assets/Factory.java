@@ -23,7 +23,7 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 	private int requireWorker;
 	private int requireMoney;
 
-	public Factory(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3) {
+	public Factory(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
 		super(AssetsType.FACTORY, AssetsState.UN_CONSTRUCT, 8, 1500, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
@@ -34,7 +34,7 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 		this.addImageLevel(imageLevel1); // from 
 		this.addImageLevel(imageLevel2); 
 		this.addImageLevel(imageLevel3); 
-		this.setCurrentImage(imageLevel1);
+		this.setCurrentImage(assetPosition);
 	}
 
 	@Override

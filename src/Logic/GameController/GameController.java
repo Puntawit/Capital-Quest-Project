@@ -29,9 +29,9 @@ public class GameController {
 	private static Map<AssetsType, BaseAssets> assets = new HashMap<>();
 	private static Map<InvestmentType, InvestmentAssets> investment = new HashMap();
 	
-	public static void initAssets(AssetsType type,Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3) {
+	public static void initAssets(AssetsType type,Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
 		if (type == AssetsType.FACTORY) {
-			assets.put(type, new Factory(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3));
+			assets.put(type, new Factory(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 		if (type == AssetsType.HOUSE) {

@@ -55,10 +55,7 @@
        layoutX="200" layoutY="350"
        text=""
        style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;"/>
-       <ImageView fx:id="UnderconstuctFactory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
-         <image>
-            <Image url="sun.png" />
-         </image>
+       <ImageView fx:id="unconstuctFactory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
       </ImageView>
       <ImageView fx:id="Lv1Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>

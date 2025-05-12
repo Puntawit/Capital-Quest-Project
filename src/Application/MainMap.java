@@ -48,7 +48,7 @@ public class MainMap {
 	
 	@FXML private Rectangle WarningBox;
 	
-	@FXML private ImageView UnderconstuctFactory;
+	@FXML private ImageView unconstuctFactory;
 	@FXML private ImageView Lv1Factory;
 	@FXML private ImageView Lv2Factory;
 	@FXML private ImageView Lv3Factory;
@@ -58,8 +58,8 @@ public class MainMap {
     public void initialize() {
     	WarningBox.setVisible(false);
     	WarningLabel.setText("");
-    	GameController.initAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, eiei, eiei, eiei);
-    	GameController.initAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, Lv1Factory, Lv2Factory, Lv3Factory);
+//    	GameController.initAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, eiei, eiei, eiei);
+    	GameController.initAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, Lv1Factory, Lv2Factory, Lv3Factory, unconstuctFactory);
 //    	GameController.initAssets(AssetsType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, null, null, null);
 //    	GameController.initAssets(AssetsType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, null, null, null);
 

@@ -99,7 +99,7 @@ public class BaseAssets {
 //			}
 			System.out.println("SDW");
 			setAssetsState(AssetsState.FINISH_CONSTRUCT);
-			this.setCurrentImage(this.getImageLevel(2));
+			this.getCurrentImage().setImage(this.getImageLevel(2).getImage());
 		}
 	}
 	
