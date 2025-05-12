@@ -19,7 +19,7 @@ public class BaseAssets {
 	private int constructionTime;
 	private int price;
 	private ImageView currentImage;
-	private final Image UNDER_CONSTRUCT_IMAGE = (new Image(ClassLoader.getSystemResource("shoppingcart.png").toString())); // from Pooh
+	private final Image UNDER_CONSTRUCT_IMAGE = (new Image(ClassLoader.getSystemResource("underconstruction-image.png").toString())); // from Pooh
 	private ArrayList<ImageView> imageLevel;
 	private Button constructuctionButton;
 	private Button upgradeButton;
@@ -49,6 +49,7 @@ public class BaseAssets {
 			return;
 		}
 		else if (this.getAssetsState() == AssetsState.UNDER_CONSTRUCT) {
+			this.getCurrentImage().setImage(UNDER_CONSTRUCT_IMAGE);;
 			this.getConstructuctionButton().setVisible(false);
 			this.getUpgradeButton().setVisible(false);
 			this.getAccelerationButton().setVisible(true);
@@ -103,8 +104,9 @@ public class BaseAssets {
 		this.setConstructionTime(this.getConstructionTime() - 1);
 		if (this.getConstructionTime() == 0) {
 			this.setAssetsState(AssetsState.FINISH_CONSTRUCT);
-			this.getCurrentImage().setVisible(false);
-			this.setCurrentImage(this.getImageLevel(1));
+			this.getCurrentImage().setImage(this.getImageLevel(1).getImage());
+//			this.getCurrentImage().setVisible(false);
+//			this.setCurrentImage(this.getImageLevel(1));
 		}
 	}
 	

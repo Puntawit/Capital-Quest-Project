@@ -11,16 +11,12 @@
    <children>
       <ImageView fitHeight="400.0" fitWidth="600.0" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="mainmap.png" />
+            <Image url="map.png" />
          </image>
       </ImageView>
       <Label layoutX="167.0" layoutY="182.0" text="house" visible="false" />
-      <Button fx:id="upgradehousebutton" layoutX="145.0" layoutY="243.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" />
-      <Button fx:id="acceleratehousebutton" layoutX="145.0" layoutY="243.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
-      <Label layoutX="319.0" layoutY="164.0" text="factory" visible="false" />
-      <Button fx:id="constructfactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
-      <Button fx:id="upgradefactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" visible="false" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
-      <Button fx:id="acceleratefactorybutton" layoutX="300.0" layoutY="200.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      <Button fx:id="upgradehousebutton" layoutX="183.0" layoutY="187.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" />
+      <Button fx:id="acceleratehousebutton" layoutX="183.0" layoutY="187.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
       <Label layoutX="432.0" layoutY="234.0" text="market" visible="false" />
       <Button fx:id="constructmarketbutton" layoutX="394.0" layoutY="277.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" />
       <Button fx:id="acceleratemarketbutton" layoutX="394.0" layoutY="277.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
@@ -58,39 +54,43 @@
        layoutX="200" layoutY="350"
        text=""
        style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;"/>
-       <ImageView fx:id="factoryPosition" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+       <ImageView fx:id="factoryPosition" fitHeight="150.0" fitWidth="200.0" layoutX="357.0" layoutY="52.0" pickOnBounds="true" preserveRatio="true">
       </ImageView>
-      <ImageView fx:id="lv1Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv1Factory" fitHeight="134.0" fitWidth="140.0" layoutX="339.0" layoutY="56.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="factory-level-1-nobg.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="lv2Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv2Factory" fitHeight="134.0" fitWidth="140.0" layoutX="339.0" layoutY="56.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="factory-level-2.png" />
+            <Image url="factory-level-2-nobg.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="lv3Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv3Factory" fitHeight="171.0" fitWidth="209.0" layoutX="356.0" layoutY="56.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="factory-level-3.png" />
+            <Image url="factory-level-3-nobg.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="housePosition" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="housePosition" fitHeight="90.0" fitWidth="167.0" layoutX="200" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
       </ImageView>
-      <ImageView fx:id="lv1house" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv1House" fitHeight="91.0" fitWidth="92.0" layoutX="163.0" layoutY="96.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="tool.png" />
+            <Image url="house-level-1-nobg.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="lv2house" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv2House" fitHeight="104.0" fitWidth="102.0" layoutX="158.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="gold.png" />
+            <Image url="house-level-2-nobg.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="lv3house" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv3House" fitHeight="134.0" fitWidth="140.0" layoutX="130.0" layoutY="60.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="bitcoin.png" />
+            <Image url="house-level-3-nobg.png" />
          </image>
       </ImageView>
+      <Label layoutX="319.0" layoutY="164.0" text="factory" visible="false" />
+      <Button fx:id="constructfactorybutton" layoutX="380.0" layoutY="177.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      <Button fx:id="upgradefactorybutton" layoutX="380.0" layoutY="177.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" visible="false" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      <Button fx:id="acceleratefactorybutton" layoutX="380.0" layoutY="177.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
    </children>
 </AnchorPane>

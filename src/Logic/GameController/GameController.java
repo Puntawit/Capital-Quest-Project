@@ -12,6 +12,7 @@ import Logic.Assets.Market;
 import Logic.Assets.Sanctuary;
 import Logic.Item.BaseItem;
 import Logic.Player.Player;
+import Logic.Type.AssetsState;
 import Logic.Type.AssetsType;
 import Logic.Type.InvestmentType;
 import Logic.Usage.Generable;
@@ -29,13 +30,46 @@ public class GameController {
 	private static Map<AssetsType, BaseAssets> assets = new HashMap<>();
 	private static Map<InvestmentType, InvestmentAssets> investment = new HashMap();
 	
+	public static void updateAssets(AssetsType type,Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
+//		BaseAssets asset = new BaseAssets(type, AssetsState.UN_CONSTRUCT, 0, 0, assetPosition, constructuctionButton, upgradeButton, accelerationButton);
+		if(type == AssetsType.FACTORY) {
+			Factory asset = new Factory(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
+			asset.setAssetsState(assets.get(type).getAssetsState());
+			asset.setConstructionTime(assets.get(type).getConstructionTime());
+			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
+			if(type == AssetsType.FACTORY) {
+				Factory as = (Factory) assets.get(type);
+				asset.setCurrentLevel(as.getCurrentLevel());
+			}
+			assets.put(type, asset);
+		}
+		else if(type == AssetsType.HOUSE) {
+			House asset = new House(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
+			asset.setAssetsState(assets.get(type).getAssetsState());
+			asset.setConstructionTime(assets.get(type).getConstructionTime());
+			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
+			if(type == AssetsType.HOUSE) {
+				House as = (House) assets.get(type);
+				asset.setCurrentLevel(as.getCurrentLevel());
+			}
+			assets.put(type, asset);
+		}
+		else {
+			BaseAssets asset = new BaseAssets(type, AssetsState.UN_CONSTRUCT, 0, 0, assetPosition, constructuctionButton, upgradeButton, accelerationButton);
+			asset.setAssetsState(assets.get(type).getAssetsState());
+			asset.setConstructionTime(assets.get(type).getConstructionTime());
+			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
+			assets.put(type, asset);
+		}
+	}
+	
 	public static void initAssets(AssetsType type,Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
 		if (type == AssetsType.FACTORY) {
 			assets.put(type, new Factory(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 		if (type == AssetsType.HOUSE) {
-			assets.put(type, new House(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3));
+			assets.put(type, new House(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 		if (type == AssetsType.MARKET) {

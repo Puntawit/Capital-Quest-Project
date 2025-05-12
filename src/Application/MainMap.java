@@ -6,6 +6,7 @@ import java.io.InputStream;
 import Logic.Assets.BaseAssets;
 import Logic.GameController.GameController;
 import Logic.Player.Player;
+import Logic.Type.AssetsState;
 import Logic.Type.AssetsType;
 import Logic.Usage.Upgradable;
 import javafx.event.ActionEvent;
@@ -52,19 +53,28 @@ public class MainMap {
 	@FXML private ImageView lv1Factory;
 	@FXML private ImageView lv2Factory;
 	@FXML private ImageView lv3Factory;
+
+	@FXML private ImageView housePosition;
+	@FXML private ImageView lv1House;
+	@FXML private ImageView lv2House;
+	@FXML private ImageView lv3House;
 	
-	private boolean ch = false;
+	private static boolean alreadyInit = false;
 
     @FXML
     public void initialize() {
-    	System.out.println(GameController.getAssets().get(AssetsType.FACTORY));
     	warningBox.setVisible(false);
     	warningLabel.setText("");
-//    	GameController.initAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, eiei, eiei, eiei);
-    	GameController.initAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
+    	if(!alreadyInit) {
+    		GameController.initAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
+    		GameController.initAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, lv1House, lv2House, lv3House, housePosition);
 //    	GameController.initAssets(AssetsType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, null, null, null);
-//    	GameController.initAssets(AssetsType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, null, null, null);
-
+//    	GameController.initAssets(AssetsType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, null, null, null);    		
+    		alreadyInit = true;
+    	}
+    	GameController.updateAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
+    	GameController.updateAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, lv1House, lv2House, lv3House, housePosition);
+    	
     	upgradehousebutton.setOnAction(e -> upgrade(GameController.getAssets().get(AssetsType.HOUSE)));
     	upgradefactorybutton.setOnAction(e -> upgrade(GameController.getAssets().get(AssetsType.FACTORY)));
     	
@@ -76,9 +86,11 @@ public class MainMap {
     	constructfactorybutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.FACTORY)));
     	constructmarketbutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.MARKET)));
     	constructSanctuarybutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.SANCTUARY)));
- 
+    	
+    	System.out.println(GameController.getAssets().get(AssetsType.FACTORY).getAssetsState());
     	render();
     	updateUI();
+    	updateDay();
     }
     
     public void upgrade(BaseAssets assets) {

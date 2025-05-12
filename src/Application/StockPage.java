@@ -41,9 +41,9 @@ public class StockPage {
 
     private void updateUI() {
         moneyLabel.setText("Money: $" + Player.getMoney());
-        goldLabel.setText("have: " + GameController.getInvestment(InvestmentType.GOLD).getValue());
-        stockLabel.setText("have: " + GameController.getInvestment(InvestmentType.STOCK).getValue());
-        bitcoinLabel.setText("have: " + GameController.getInvestment(InvestmentType.CRYPTOCURRENCY).getValue());
+        goldLabel.setText("have: " + GameController.getInvestment(InvestmentType.GOLD).getValueString());
+        stockLabel.setText("have: " + GameController.getInvestment(InvestmentType.STOCK).getValueString());
+        bitcoinLabel.setText("have: " + GameController.getInvestment(InvestmentType.CRYPTOCURRENCY).getValueString());
     }
 
     public void SwitchSceneHandler(ActionEvent e) throws IOException {

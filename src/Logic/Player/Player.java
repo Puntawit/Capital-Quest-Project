@@ -8,8 +8,8 @@ import Logic.Item.ConstructionTools;
 import Logic.Type.InvestmentType;
 
 public class Player {
-	private static int money = 1500;
-	private static int workers = 1;
+	private static int money = 150000;
+	private static int workers = 1000;
 	private static int constructionTools = 100;
 	
 	// getter and setter

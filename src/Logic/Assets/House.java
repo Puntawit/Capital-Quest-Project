@@ -20,7 +20,7 @@ public class House extends BaseAssets implements Upgradable, Generable{
 	private int requireMoney;
 	
 
-	public House(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3) {
+	public House(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
 		super(AssetsType.HOUSE, AssetsState.FINISH_CONSTRUCT, 0, 0, imageLevel1, constructuctionButton, upgradeButton,
 				accelerationButton); // level1OfHouse, constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
@@ -30,6 +30,7 @@ public class House extends BaseAssets implements Upgradable, Generable{
 		this.addImageLevel(imageLevel1); // from Pooh
 		this.addImageLevel(imageLevel2); // from Pooh
 		this.addImageLevel(imageLevel3); // from Pooh
+		this.setCurrentImage(assetPosition);
 	}
 
 

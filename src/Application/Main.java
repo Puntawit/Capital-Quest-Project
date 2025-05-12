@@ -21,11 +21,12 @@ public class Main extends Application{
 			e.printStackTrace();
 		}
 	}
-	
+	private static Scene scene;
 	public static void SwitchScene(String nextscene) {
 		try {
 			Parent root = FXMLLoader.load(Main.class.getResource(nextscene));
-			Scene scene = new Scene(root);
+//			Scene scene = new Scene(root);
+			scene = new Scene(root);
 			stage.setScene(scene);
 		} catch(IOException e) {
 			e.printStackTrace();

@@ -64,6 +64,12 @@ public class InvestmentAssets {
 		return value;
 	}
 	
+	public String getValueString() {
+		double value = getValue();
+		String formatted = String.format("%.2f", value);
+		return formatted;
+	}
+	
 	
 	public void setValue(double value) {
 		if (value < 0) value = 0;
