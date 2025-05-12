@@ -48,6 +48,32 @@ public class House extends BaseAssets implements Upgradable, Generable{
 		}
 	}
 
+	@Override
+	public void upgrade(Label WarningLabel, Rectangle WarningBox) {
+		if ((this.getAssetsState() != AssetsState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 1)) return ;
+		
+		if (Player.getMoney() < this.getRequireMoney() && Player.getWorkers() < this.getRequireWorker()) {
+			Utils.Warning.warning("player don't have enough money and workers",WarningLabel, WarningBox);
+			return ;
+		}
+		else if (Player.getMoney() < this.getRequireMoney()) {
+			Utils.Warning.warning("player don't have enough money",WarningLabel, WarningBox);
+			return ;
+		}
+		else if (Player.getWorkers() < this.getRequireWorker()) {
+			Utils.Warning.warning("player don't have enough workers",WarningLabel, WarningBox);
+			return ;
+		}
+		Player.setMoney(Player.getMoney()-this.getRequireMoney());
+		Player.setWorkers(Player.getWorkers()-this.getRequireWorker());
+		this.setCurrentLevel(this.getCurrentLevel() + 1);
+		this.getCurrentImage().setVisible(false);
+		this.setCurrentImage(this.getImageLevel(this.getCurrentLevel()));
+		if(this.currentLevel==this.MAX_LEVEL) {
+			this.setAssetsState(AssetsState.MAX_LEVEL_UPGRADE);
+			return ;
+		}
+	}
 
 	@Override
 	public int getMAX_LEVEL() {
@@ -98,18 +124,5 @@ public class House extends BaseAssets implements Upgradable, Generable{
 	}
 
 
-	@Override
-	public void upgrade(Label WarningLabel, Rectangle WarningBox) {
-		// TODO Auto-generated method stub
-		if ((this.getAssetsState() != AssetsState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 1)) return ;
-		
-		if (Player.getMoney() < this.getRequireMoney() || Player.getWorkers() < this.getRequireWorker()) {
-			// Call warning from Pooh
-			return ;
-		}
-		
-		this.setCurrentLevel(this.getCurrentLevel() + 1);
-		this.setCurrentImage(this.getImageLevel(this.getCurrentLevel()));
-	}
 
 }

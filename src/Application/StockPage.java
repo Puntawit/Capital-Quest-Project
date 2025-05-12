@@ -2,90 +2,48 @@ package Application;
 
 import java.io.IOException;
 
+import Logic.Assets.InvestmentAssets;
+import Logic.GameController.GameController;
+import Logic.Player.Player;
+import Logic.Type.InvestmentType;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
 public class StockPage {
-	@FXML
-    private Label moneyLabel;
-    @FXML
-    private Label investment1Label;
-    @FXML
-    private Label investment2Label;
-    @FXML
-    private Label investment3Label;
-    @FXML
-    private Label warningLabel;
-
-    private int money = 10000;
-    private int investment1Count = 0;
-    private int investment2Count = 0;
-    private int investment3Count = 0;
-
-    private final int PRICE_GOLD = 5000;
-    private final int PRICE_STOCK = 500;
-    private final int PRICE_BITCOIN = 50000;
+	
+	@FXML private Label moneyLabel;
+    @FXML private Label goldLabel;
+    @FXML private Label stockLabel;
+    @FXML private Label bitcoinLabel;
+    @FXML private Label warningLabel;
+    @FXML private Rectangle warningBox;
 
     @FXML
     private void initialize() {
         updateUI();
     }
-
+    
     @FXML
-    private void buyInvestment1() {
-        if (money >= PRICE_GOLD) {
-            money -= PRICE_GOLD;
-            investment1Count++;
-            updateUI();
-        } else {
-            showWarning("Not enough money for Gold!");
-        }
+    private void buyInvestment(ActionEvent e) {
+    	Button button = (Button) e.getSource();
+		String invest = button.getId();
+		if(invest.equals("buyGold")) GameController.getInvestment(InvestmentType.GOLD).buy(warningLabel,warningBox);
+		if(invest.equals("buyStock")) GameController.getInvestment(InvestmentType.STOCK).buy(warningLabel,warningBox);
+		if(invest.equals("buyBitcoin")) GameController.getInvestment(InvestmentType.CRYPTOCURRENCY).buy(warningLabel,warningBox);
+		updateUI();
     }
-
-    @FXML
-    private void buyInvestment2() {
-        if (money >= PRICE_STOCK) {
-            money -= PRICE_STOCK;
-            investment2Count++;
-            updateUI();
-        } else {
-            showWarning("Not enough money for Stock!");
-        }
-    }
-
-    @FXML
-    private void buyInvestment3() {
-        if (money >= PRICE_BITCOIN) {
-            money -= PRICE_BITCOIN;
-            investment3Count++;
-            updateUI();
-        } else {
-            showWarning("Not enough money for Bitcoin!");
-        }
-    }
+    // InvestmentType.GOLD
 
     private void updateUI() {
-        moneyLabel.setText("Money: $" + money);
-        investment1Label.setText("have: " + investment1Count);
-        investment2Label.setText("have: " + investment2Count);
-        investment3Label.setText("have: " + investment3Count);
-    }
-
-    private void showWarning(String message) {
-        warningLabel.setText(message);
-        warningLabel.setOpacity(1);
-        warningLabel.setVisible(true);
-
-        FadeTransition fade = new FadeTransition(Duration.seconds(1), warningLabel);
-        fade.setFromValue(1.0);
-        fade.setToValue(0.0);
-        fade.setDelay(Duration.seconds(1));
-        fade.setOnFinished(e -> warningLabel.setVisible(false));
-        fade.play();
+        moneyLabel.setText("Money: $" + Player.getMoney());
+        goldLabel.setText("have: " + GameController.getInvestment(InvestmentType.GOLD).getValue());
+        stockLabel.setText("have: " + GameController.getInvestment(InvestmentType.STOCK).getValue());
+        bitcoinLabel.setText("have: " + GameController.getInvestment(InvestmentType.CRYPTOCURRENCY).getValue());
     }
 
     public void SwitchSceneHandler(ActionEvent e) throws IOException {

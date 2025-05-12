@@ -25,8 +25,6 @@ public class BaseAssets {
 	private Button upgradeButton;
 	private Button accelerationButton;
 	
-	private int CurrentLevel;
-	
 	// Constructor
 	public BaseAssets(AssetsType assetsType, AssetsState assetsState, int constructionTime, int price,
 			ImageView currentImage, Button constructuctionButton, Button upgradeButton,
@@ -40,8 +38,6 @@ public class BaseAssets {
 		this.setUpgradeButton(upgradeButton);
 		this.setAccelerationButton(accelerationButton);
 		this.imageLevel = new ArrayList<ImageView>();
-		
-		this.CurrentLevel=1;
 	}
 	
 	public void render() {
@@ -67,14 +63,14 @@ public class BaseAssets {
 		this.getUpgradeButton().setVisible(false);
 	}
 	
-	public void build(Label WarningLabel, Rectangle WarningBox) {
+	public void build(Label warningLabel, Rectangle warningBox) {
 		if (this.getAssetsType() == AssetsType.HOUSE) return ;
 		if (this.getAssetsState() != AssetsState.UN_CONSTRUCT) {			
 			return;
 		}
 		if (Player.getMoney() < this.getPrice()) {
 			// Call Warning method (player don't have enough money)
-			Utils.Warning.warning("player don't have enough money",WarningLabel, WarningBox);
+			Utils.Warning.warning("player don't have enough money",warningLabel, warningBox);
 			return;
 		}
 		Player.setMoney(Player.getMoney() - this.getPrice());
@@ -94,12 +90,10 @@ public class BaseAssets {
 		Player.setConstructionTools(Player.getConstructionTools() - 1);
 		this.setConstructionTime(this.getConstructionTime() - 1);
 		if(getConstructionTime()==0) {
-//			for(ImageView i:this.imageLevel) {
-//				System.out.println(i.getImage().getUrl());				
-//			}
-			System.out.println("SDW");
 			setAssetsState(AssetsState.FINISH_CONSTRUCT);
-			this.getCurrentImage().setImage(this.getImageLevel(2).getImage());
+//			this.getCurrentImage().setImage(this.getImageLevel(2).getImage());
+			this.getCurrentImage().setVisible(false);
+			this.setCurrentImage(this.getImageLevel(1));
 		}
 	}
 	

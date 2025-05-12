@@ -37,11 +37,11 @@
 	    </graphic> 
       </Button>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="101.0" layoutX="410.0" layoutY="8.0" stroke="BLACK" strokeType="INSIDE" width="184.0" />
-      <Label fx:id="MoneyLabel" layoutX="431.0" layoutY="21.0" text="Money:" />
-      <Label fx:id="WorkerLabel" layoutX="430.0" layoutY="50.0" text="Worker:" />
-      <Label fx:id="ToolLabel" layoutX="430.0" layoutY="77.0" text="Constution tool:" />
+      <Label fx:id="moneyLabel" layoutX="431.0" layoutY="21.0" text="Money:" />
+      <Label fx:id="workerLabel" layoutX="430.0" layoutY="50.0" text="Worker:" />
+      <Label fx:id="toolLabel" layoutX="430.0" layoutY="77.0" text="Constution tool:" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="62.0" layoutX="14.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="152.0" />
-      <Label fx:id="DayLabel" layoutX="90.0" layoutY="21.0" text="Day:" />
+      <Label fx:id="dayLabel" layoutX="90.0" layoutY="21.0" text="Day:" />
       <ImageView fitHeight="50.0" fitWidth="52.0" layoutX="25.0" layoutY="16.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="/sun.png" />
@@ -50,24 +50,41 @@
       <Button fx:id="EndDayButton" layoutX="90.0" layoutY="38.0" mnemonicParsing="false" onAction="#Endday" text="EndDay" />
       <Button fx:id="assetDetail" layoutX="24.0" layoutY="357.0" mnemonicParsing="false" onAction="#SwitchSceneHandler" text="Asset Detail" />
       <Button fx:id="stockPage" layoutX="82.0" layoutY="299.0" mnemonicParsing="false" onAction="#SwitchSceneHandler" text="Visit Stock" />
-      <Rectangle fx:id="WarningBox" visible="false" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="30.0" layoutX="150.0" layoutY="350.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
-      <Label fx:id="WarningLabel"
+      <Rectangle fx:id="warningBox" visible="false" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="30.0" layoutX="150.0" layoutY="350.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
+      <Label fx:id="warningLabel"
        layoutX="200" layoutY="350"
        text=""
        style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;"/>
-       <ImageView fx:id="unconstuctFactory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+       <ImageView fx:id="factoryPosition" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
       </ImageView>
-      <ImageView fx:id="Lv1Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv1Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="tool.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="Lv2Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv2Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="gold.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="Lv3Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv3Factory" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="bitcoin.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="housePosition" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      </ImageView>
+      <ImageView fx:id="lv1house" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="tool.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="lv2house" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="gold.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="lv3house" fitHeight="90.0" fitWidth="167.0" layoutX="388.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="bitcoin.png" />
          </image>

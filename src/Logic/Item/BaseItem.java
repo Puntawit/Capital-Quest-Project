@@ -1,6 +1,8 @@
 package Logic.Item;
 
 import Logic.Player.Player;
+import javafx.scene.control.Label;
+import javafx.scene.shape.Rectangle;
 
 public abstract class BaseItem {
 	private int price;
@@ -14,5 +16,5 @@ public abstract class BaseItem {
 		return this.price;
 	}
 	
-	public abstract void buyItem();
+	public abstract void buyItem(Label warningLabel, Rectangle warningBox);
 }

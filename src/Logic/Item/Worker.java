@@ -1,20 +1,27 @@
 package Logic.Item;
 
 import Logic.Player.Player;
+import javafx.scene.control.Label;
+import javafx.scene.shape.Rectangle;
 
 public class Worker extends BaseItem{
-	
+	private static Worker instance;
 	private static final int PRICE = 500;
 	
 	public Worker() {
 		super(PRICE);
 		// TODO Auto-generated constructor stub
 	}
-
+	
+	static {
+		instance = new Worker();
+	}
+	
 	@Override
-	public void buyItem() {
+	public void buyItem(Label warningLabel, Rectangle warningBox) {
 		if (Player.getMoney() < PRICE) {
 			// call warning method from pooh
+			Utils.Warning.warning("player don't have enough money",warningLabel, warningBox);
 			return ;
 		}
 		
@@ -22,4 +29,7 @@ public class Worker extends BaseItem{
 		Player.setMoney(Player.getMoney() - PRICE);
 	}
 	
+	public static Worker getInstance() {
+		return instance;
+	}
 }

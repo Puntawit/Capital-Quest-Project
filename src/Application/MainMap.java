@@ -40,26 +40,25 @@ public class MainMap {
 	@FXML private Button accelerateSanctuarybutton;
 	
 	// Label
-	@FXML private Label MoneyLabel;
-	@FXML private Label WorkerLabel;
-	@FXML private Label ToolLabel;
-	@FXML private Label DayLabel;
-	@FXML private Label WarningLabel;
+	@FXML private Label moneyLabel;
+	@FXML private Label workerLabel;
+	@FXML private Label toolLabel;
+	@FXML private Label dayLabel;
+	@FXML private Label warningLabel;
 	
-	@FXML private Rectangle WarningBox;
+	@FXML private Rectangle warningBox;
 	
-	@FXML private ImageView unconstuctFactory;
-	@FXML private ImageView Lv1Factory;
-	@FXML private ImageView Lv2Factory;
-	@FXML private ImageView Lv3Factory;
-	private ImageView eiei = CreateImage("gold.png");
+	@FXML private ImageView factoryPosition;
+	@FXML private ImageView lv1Factory;
+	@FXML private ImageView lv2Factory;
+	@FXML private ImageView lv3Factory;
 
     @FXML
     public void initialize() {
-    	WarningBox.setVisible(false);
-    	WarningLabel.setText("");
+    	warningBox.setVisible(false);
+    	warningLabel.setText("");
 //    	GameController.initAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, eiei, eiei, eiei);
-    	GameController.initAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, Lv1Factory, Lv2Factory, Lv3Factory, unconstuctFactory);
+    	GameController.initAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
 //    	GameController.initAssets(AssetsType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, null, null, null);
 //    	GameController.initAssets(AssetsType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, null, null, null);
 
@@ -81,7 +80,9 @@ public class MainMap {
     
     public void upgrade(BaseAssets assets) {
     	if (assets instanceof Upgradable) {
-    		((Upgradable) assets).upgrade(WarningLabel, WarningBox);
+    		((Upgradable) assets).upgrade(warningLabel, warningBox);
+    		updateUI();
+    		render();
     	}
     }
     
@@ -92,25 +93,25 @@ public class MainMap {
     }
     
     public void construct(BaseAssets assets) {
-    	assets.build(WarningLabel, WarningBox);
+    	assets.build(warningLabel, warningBox);
     	updateUI();
     	render();
     }
     
     public void accerlerate(BaseAssets assets) {
-    	assets.accelerate(WarningLabel, WarningBox);
+    	assets.accelerate(warningLabel, warningBox);
     	updateUI();
     	render();
     }
     
     public void updateUI() {
-    	MoneyLabel.setText("Money:" + Player.getMoney());
-    	WorkerLabel.setText("Worker:" + Player.getWorkers());
-    	ToolLabel.setText("Constuction tool:" + Player.getConstructionTools());
+    	moneyLabel.setText("Money:" + Player.getMoney());
+    	workerLabel.setText("Worker:" + Player.getWorkers());
+    	toolLabel.setText("Constuction tool:" + Player.getConstructionTools());
     }
     
     public void updateDay() {
-    	DayLabel.setText("Day:" + GameController.getCurrentDay());
+    	dayLabel.setText("Day:" + GameController.getCurrentDay());
     }
     
     public void Endday() {

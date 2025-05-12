@@ -4,6 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Pos?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.shape.Rectangle?>
 
 <AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
 			xmlns:fx="http://javafx.com/fxml/1"
@@ -30,10 +32,14 @@
                   prefWidth="200" prefHeight="230"
                   style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #ccc; -fx-border-radius: 8px; -fx-background-radius: 8px;">
                 <children>
-                    <ImageView fx:id="workerImage" fitWidth="60" fitHeight="60" />
+                    <ImageView fx:id="workerImage" fitWidth="60" fitHeight="60">
+	                    <image>
+	                        <Image url="worker.png" />
+	                    </image>
+                    </ImageView>
                     <Label text="👷 Worker" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
                     <Label text="500 coins" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
-                    <Button fx:id="buyWorkerButton" text="Buy" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+                    <Button fx:id="buyWorkerButton" onAction="#buyItem" text="Buy" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
                     <Label fx:id="workerCountLabel" text="👷 Workers: 0" style="-fx-font-size: 13px;" />
                 </children>
             </VBox>
@@ -43,10 +49,14 @@
                   prefWidth="200" prefHeight="230"
                   style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #ccc; -fx-border-radius: 8px; -fx-background-radius: 8px;">
                 <children>
-                    <ImageView fx:id="toolImage" fitWidth="60" fitHeight="60" />
+                    <ImageView fx:id="toolImage" fitWidth="60" fitHeight="60">
+	                    <image>
+	                        <Image url="tool.png" />
+	                    </image>
+                    </ImageView>
                     <Label text="🔧 Construction Tool" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
                     <Label text="5000 coins" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
-                    <Button fx:id="buyToolButton" text="Buy" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+                    <Button fx:id="buyToolButton" onAction="#buyItem" text="Buy" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
                     <Label fx:id="toolCountLabel" text="🔧 Tools: 0" style="-fx-font-size: 13px;" />
                 </children>
             </VBox>
@@ -54,6 +64,7 @@
     </HBox>
 
     <!-- Warning Label (Bottom Center) -->
+    <Rectangle fx:id="warningBox" visible="false" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="30.0" layoutX="150.0" layoutY="350.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
     <Label fx:id="warningLabel" layoutX="200" layoutY="360" textFill="red"
            style="-fx-font-size: 13px; -fx-font-weight: bold;" visible="false" />
 

@@ -7,6 +7,8 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
 
 <AnchorPane prefHeight="400" prefWidth="600"
             xmlns="http://javafx.com/javafx/23.0.1"
@@ -40,9 +42,9 @@
                 </ImageView>
                 <Label text="Price: 5000" style="-fx-font-weight: bold;" />
                 <Label text="Income Rate: 5%" />
-                <Button onAction="#buyInvestment1" text="Buy"
+                <Button fx:id="buyGold" onAction="#buyInvestment" text="Buy"
                         style="-fx-background-color: #ffc107; -fx-text-fill: black; -fx-font-weight: bold; -fx-background-radius: 5;" />
-                <Label fx:id="investment1Label" text="have: 3" />
+                <Label fx:id="goldLabel" text="have: 3" />
             </VBox>
 
             <!-- Investment 2 -->
@@ -55,9 +57,9 @@
                 </ImageView>
                 <Label text="Price: 500" style="-fx-font-weight: bold;" />
                 <Label text="Income Rate: 1%" />
-                <Button onAction="#buyInvestment2" text="Buy"
+                <Button fx:id="buyStock" onAction="#buyInvestment" text="Buy"
                         style="-fx-background-color: #90caf9; -fx-text-fill: black; -fx-font-weight: bold; -fx-background-radius: 5;" />
-                <Label fx:id="investment2Label" text="have: 3" />
+                <Label fx:id="stockLabel" text="have: 3" />
             </VBox>
 
             <!-- Investment 3 -->
@@ -70,16 +72,17 @@
                 </ImageView>
                 <Label text="Price: 50000" style="-fx-font-weight: bold;" />
                 <Label text="Income Rate: 25%" />
-                <Button onAction="#buyInvestment3" text="Buy"
+                <Button fx:id="buyBitcoin" onAction="#buyInvestment" text="Buy"
                         style="-fx-background-color: #a5d6a7; -fx-text-fill: black; -fx-font-weight: bold; -fx-background-radius: 5;" />
-                <Label fx:id="investment3Label" text="have: 1" />
+                <Label fx:id="bitcoinLabel" text="have: 1" />
             </VBox>
 
         </HBox>
     </VBox>
+    <Rectangle fx:id="warningBox" visible="false" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="30.0" layoutX="150.0" layoutY="350.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
     <Label fx:id="warningLabel"
        layoutX="200" layoutY="350"
        text=""
        style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;"
-       visible="false" />
+       />
 </AnchorPane>

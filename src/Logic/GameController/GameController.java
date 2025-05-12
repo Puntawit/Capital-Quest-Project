@@ -62,16 +62,6 @@ public class GameController {
 		investment.put(InvestmentType.CRYPTOCURRENCY, new InvestmentAssets(InvestmentType.CRYPTOCURRENCY, 700, 3));
 		investment.put(InvestmentType.GOLD, new InvestmentAssets(InvestmentType.GOLD, 500, 2));
 		investment.put(InvestmentType.STOCK, new InvestmentAssets(InvestmentType.STOCK, 1000, 4));
-		}
-	
-	
-	
-	public static void buyAssets(InvestmentAssets investment) {
-		investment.buy();
-	}
-	
-	public static void buyItem(BaseItem item) {
-		item.buyItem();
 	}
 	
 	public static void giveDayCurrentMoney() {

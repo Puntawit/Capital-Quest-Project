@@ -2,7 +2,9 @@ package Logic.Assets;
 
 import Logic.Player.Player;
 import Logic.Type.InvestmentType;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.shape.Rectangle;
 
 public class InvestmentAssets {
 	private InvestmentType invesmentType;
@@ -16,12 +18,13 @@ public class InvestmentAssets {
 		this.setCompoundRate((double) compoundRate / 100);
 	}
 	
-	public void buy() {
+	public void buy(Label warningLabel,Rectangle warningBox) {
 		if (Player.getMoney() < this.getPrice()) {
-			// call warning function
+			// call warning functions
+			Utils.Warning.warning("player don't have enough money",warningLabel, warningBox);
 			return ;
 		}
-		this.setValue(this.getValue() + 1);
+		this.setValue(this.getValue() + this.getPrice());
 		Player.setMoney(Player.getMoney() - this.getPrice());
 	}
 	
