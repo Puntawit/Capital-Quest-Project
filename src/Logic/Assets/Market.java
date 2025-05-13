@@ -13,12 +13,13 @@ public class Market extends BaseAssets implements Profitable{
 	
 	private int income;
 	
-	public Market(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3) {
+	public Market(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
 		super(AssetsType.MARKET, AssetsState.UN_CONSTRUCT, 4, 1000, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
 		this.setIncome(200);
 		this.addImageLevel(imageLevel1); // finishConstructionImage from Pooh
+		this.setCurrentImage(assetPosition);
 	}
 
 	@Override

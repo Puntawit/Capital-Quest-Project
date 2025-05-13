@@ -43,7 +43,7 @@ public class GameController {
 			}
 			assets.put(type, asset);
 		}
-		else if(type == AssetsType.HOUSE) {
+		if(type == AssetsType.HOUSE) {
 			House asset = new House(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
 			asset.setAssetsState(assets.get(type).getAssetsState());
 			asset.setConstructionTime(assets.get(type).getConstructionTime());
@@ -54,8 +54,15 @@ public class GameController {
 			}
 			assets.put(type, asset);
 		}
-		else {
-			BaseAssets asset = new BaseAssets(type, AssetsState.UN_CONSTRUCT, 0, 0, assetPosition, constructuctionButton, upgradeButton, accelerationButton);
+		if(type == AssetsType.SANCTUARY) {
+			Sanctuary asset = new Sanctuary(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
+			asset.setAssetsState(assets.get(type).getAssetsState());
+			asset.setConstructionTime(assets.get(type).getConstructionTime());
+			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
+			assets.put(type, asset);
+		}
+		if(type == AssetsType.MARKET) {
+			Market asset = new Market(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
 			asset.setAssetsState(assets.get(type).getAssetsState());
 			asset.setConstructionTime(assets.get(type).getConstructionTime());
 			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
@@ -73,11 +80,11 @@ public class GameController {
 			return ;
 		}
 		if (type == AssetsType.MARKET) {
-			assets.put(type, new Market(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3));
+			assets.put(type, new Market(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 		if (type == AssetsType.SANCTUARY) {
-			assets.put(type, new Sanctuary(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3));
+			assets.put(type, new Sanctuary(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 	}

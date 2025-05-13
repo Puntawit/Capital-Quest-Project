@@ -11,11 +11,12 @@ import javafx.scene.image.ImageView;
 
 public class Sanctuary extends BaseAssets implements Generable{
 
-	public Sanctuary(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3) {
+	public Sanctuary(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3, ImageView assetPosition) {
 		super(AssetsType.SANCTUARY, AssetsState.UN_CONSTRUCT, 5, 1100, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); 
 		// TODO Auto-generated constructor stub
 		this.addImageLevel(imageLevel1); // finishConstructionImage from Pooh
+		this.setCurrentImage(assetPosition);
 	}
 
 	@Override
