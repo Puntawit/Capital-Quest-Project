@@ -15,7 +15,7 @@ public class ClickSound {
     }
 
     public static void endDayClick() {
-        play("next_day_sound.mp3", 0.7);
+        play("next_day_sound.mp3", 0.3);
     }
     
     public static void accelerateClick() {

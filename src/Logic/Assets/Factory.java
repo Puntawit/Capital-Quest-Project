@@ -26,7 +26,7 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 		this.setIncome(1000);
 		this.setCurrentLevel(0);
 		this.setRequireWorker(20);
-		this.setRequireMoney(2000);
+		this.setRequireMoney(5000);
 		this.addImageLevel(imageLevel1); // from 
 		this.addImageLevel(imageLevel2); 
 		this.addImageLevel(imageLevel3); 
@@ -42,13 +42,13 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 		}
 		else if (this.getCurrentLevel() == 2) {
 			this.setIncome(3000);
-			this.setRequireWorker(50);
+			this.setRequireWorker(40);
 			this.setRequireMoney(15000);
-			Player.setConstructionTools(Player.getConstructionTools() + 2);
+			Player.setConstructionTools(Player.getConstructionTools() + 1);
 		}
 		if (this.getCurrentLevel() == 3) {
 			this.setIncome(7500);
-			Player.setConstructionTools(Player.getConstructionTools() + 3);
+			Player.setConstructionTools(Player.getConstructionTools() + 2);
 		}
 	}
 

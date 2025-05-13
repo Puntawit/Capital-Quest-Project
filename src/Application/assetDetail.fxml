@@ -27,6 +27,9 @@
 	<Label fx:id="prop3Label" layoutX="200" layoutY="140" style="-fx-font-size: 14px; -fx-text-fill: #4E342D;" />
 	<!-- Property 4 (optional) -->
 	<Label fx:id="prop4Label" layoutX="200" layoutY="170" style="-fx-font-size: 14px; -fx-text-fill: #4E342D;" />
+	<Label fx:id="prop5Label" layoutX="200" layoutY="200" style="-fx-font-size: 14px; -fx-text-fill: #4E342D;" />
+	<Label fx:id="prop6Label" layoutX="200" layoutY="230" style="-fx-font-size: 14px; -fx-text-fill: #4E342D;" />
+	<Label fx:id="prop7Label" layoutX="200" layoutY="260" style="-fx-font-size: 14px; -fx-text-fill: #4E342D;" />
 	</AnchorPane>
 	<!-- Warning banner (hidden by default) -->
 	<Rectangle fx:id="warningBox" arcHeight="5" arcWidth="5" fill="DODGERBLUE" height="25" layoutX="150" layoutY="360" stroke="BLACK" strokeType="INSIDE" visible="false" width="300" />

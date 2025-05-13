@@ -15,7 +15,7 @@ public class Market extends BaseRealEstate implements Profitable{
 		super(RealEstateType.MARKET, RealEstateState.NOT_START, 5, 30000, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
-		this.setIncome(6500);
+		this.setIncome(8000);
 		this.addImageLevel(imageLevel1);
 		this.setCurrentImage(assetPosition);
 	}

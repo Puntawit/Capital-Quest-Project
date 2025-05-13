@@ -25,7 +25,7 @@ public class House extends BaseRealEstate implements Upgradable, Generable{
 		// TODO Auto-generated constructor stub
 		this.setCurrentLevel(1);
 		this.setRequireMoney(1500);
-		this.setRequireWorker(30);
+		this.setRequireWorker(10);
 		this.addImageLevel(imageLevel1);
 		this.addImageLevel(imageLevel2);
 		this.addImageLevel(imageLevel3);
@@ -43,11 +43,11 @@ public class House extends BaseRealEstate implements Upgradable, Generable{
 		}
 		else if (this.getCurrentLevel() == 2) {
 			this.setRequireMoney(5000);
-			this.setRequireWorker(50);
+			this.setRequireWorker(30);
 			Player.setWorkers(Player.getWorkers() + 5);
 		}
 		else if (this.getCurrentLevel() == 3) {
-			Player.setWorkers(Player.getWorkers() + 15);
+			Player.setWorkers(Player.getWorkers() + 10);
 		}
 	}
 

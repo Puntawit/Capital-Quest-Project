@@ -20,7 +20,6 @@ public class Player {
 	public static void setMoney(int money) {
 		if (money < 0) money = 0;
 		Player.money = money;
-		System.out.println(money);
 	}
 
 	public static int getWorkers() {

@@ -50,7 +50,7 @@
 	</ImageView>
 	<Label text="👷 Worker"
 	style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;"/>
-	<Label text="500 coins"
+	<Label text="Price: 400"
 	style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;"/>
 	<Button fx:id="buyWorkerButton"
 	text="Buy"
@@ -83,7 +83,7 @@
 	</ImageView>
 	<Label text="🔧 Construction Tool"
 	style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;"/>
-	<Label text="5000 coins"
+	<Label text="Price: 750"
 	style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;"/>
 	<Button fx:id="buyToolButton"
 	text="Buy"

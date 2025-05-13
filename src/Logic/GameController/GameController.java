@@ -84,9 +84,9 @@ public class GameController {
 	static {
 		currentDay = 1;
 		currentDayMoney = 1000;
-		investment.put(InvestmentType.GOLD, new InvestmentAssets(InvestmentType.GOLD, 10000, 3));
-		investment.put(InvestmentType.STOCK, new InvestmentAssets(InvestmentType.STOCK, 30000, 10));
-		investment.put(InvestmentType.CRYPTOCURRENCY, new InvestmentAssets(InvestmentType.CRYPTOCURRENCY, 50000, 15));
+		investment.put(InvestmentType.GOLD, new InvestmentAssets(InvestmentType.GOLD, 5000, 3));
+		investment.put(InvestmentType.STOCK, new InvestmentAssets(InvestmentType.STOCK, 15000, 10));
+		investment.put(InvestmentType.CRYPTOCURRENCY, new InvestmentAssets(InvestmentType.CRYPTOCURRENCY, 30000, 15));
 	}
 	
 	public static void giveDayCurrentMoney() {
@@ -99,10 +99,10 @@ public class GameController {
 		for (BaseRealEstate realEstate: realEstates.values()) {
 			realEstate.updateConstructionState();
 			// give profit and generate
-			if (realEstate instanceof Profitable) ((Profitable) realEstate).giveIncome();
 			if (realEstate instanceof Generable) {
 				((Generable) realEstate).generate();
 			}
+			if (realEstate instanceof Profitable) ((Profitable) realEstate).giveIncome();
 		}
 		
 		// update the assets
@@ -111,7 +111,6 @@ public class GameController {
 		}
 		
 		// update player's money
-		System.out.println(GameController.getCurrentDayMoney());
 		GameController.giveDayCurrentMoney();
 		GameController.setCurrentDay(GameController.getCurrentDay() + 1);
 		

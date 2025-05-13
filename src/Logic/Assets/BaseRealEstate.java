@@ -79,13 +79,12 @@ public class BaseRealEstate {
 		if (Player.getMoney() < this.getPrice()) {
 			// Call Warning method (player don't have enough money)
 			ClickSound.errorClick();
-			Utils.Warning.warning("player don't have enough money",warningLabel, warningBox);
+			Utils.Warning.warning("player don't have enough money for "+this.getRealEstateType().toString(),warningLabel, warningBox);
 			return;
 		}
 		Player.setMoney(Player.getMoney() - this.getPrice());
 		this.setRealEstateState(RealEstateState.UNDER_CONSTRUCT);
 		this.getCurrentImage().setImage(UNDER_CONSTRUCT_IMAGE);
-		
 	}
 	
 	public void accelerate(Label warningLabel, Rectangle warningBox) {
