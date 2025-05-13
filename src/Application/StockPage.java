@@ -2,17 +2,14 @@ package Application;
 
 import java.io.IOException;
 
-import Logic.Assets.InvestmentAssets;
 import Logic.GameController.GameController;
 import Logic.Player.Player;
 import Logic.Type.InvestmentType;
-import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.shape.Rectangle;
-import javafx.util.Duration;
 
 public class StockPage {
 	

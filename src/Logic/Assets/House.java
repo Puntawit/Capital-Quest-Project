@@ -26,9 +26,9 @@ public class House extends BaseRealEstate implements Upgradable, Generable{
 		this.setCurrentLevel(1);
 		this.setRequireMoney(1000);
 		this.setRequireWorker(30);
-		this.addImageLevel(imageLevel1); // from Pooh
-		this.addImageLevel(imageLevel2); // from Pooh
-		this.addImageLevel(imageLevel3); // from Pooh
+		this.addImageLevel(imageLevel1);
+		this.addImageLevel(imageLevel2);
+		this.addImageLevel(imageLevel3);
 		this.setCurrentImage(imageLevel1);
 	}
 
@@ -68,6 +68,7 @@ public class House extends BaseRealEstate implements Upgradable, Generable{
 			Utils.Warning.warning("player don't have enough workers",WarningLabel, WarningBox);
 			return ;
 		}
+		ClickSound.upgradeClick();
 		Player.setMoney(Player.getMoney()-this.getRequireMoney());
 		Player.setWorkers(Player.getWorkers()-this.getRequireWorker());
 		this.setCurrentLevel(this.getCurrentLevel() + 1);

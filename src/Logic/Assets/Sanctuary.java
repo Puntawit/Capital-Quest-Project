@@ -1,7 +1,5 @@
 package Logic.Assets;
 
-
-
 import Logic.GameController.GameController;
 import Logic.Type.RealEstateState;
 import Logic.Type.RealEstateType;
@@ -15,7 +13,7 @@ public class Sanctuary extends BaseRealEstate implements Generable{
 		super(RealEstateType.SANCTUARY, RealEstateState.NOT_START, 5, 1100, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); 
 		// TODO Auto-generated constructor stub
-		this.addImageLevel(imageLevel1); // finishConstructionImage from Pooh
+		this.addImageLevel(imageLevel1);
 		this.setCurrentImage(assetPosition);
 	}
 

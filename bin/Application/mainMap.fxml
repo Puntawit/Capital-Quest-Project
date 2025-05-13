@@ -60,8 +60,6 @@
   		<Label fx:id="dayLabel" layoutX="88.0" layoutY="15.0" style="            -fx-font-family: 'Segoe UI';            -fx-font-size: 16px;            -fx-font-weight: bold;            -fx-text-fill: #4E342D;" text="Day: 1" />
   		<!-- End Day button -->
   	  <Button fx:id="EndDayButton" layoutX="77.0" layoutY="38.0" prefHeight="22" prefWidth="70" style="-fx-background-color: #FFD966; -fx-background-radius: 4; -fx-text-fill: #4E342D; -fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-font-weight: bold;" text="End Day" onAction="#Endday"/>
-      <Rectangle fx:id="warningBox" arcHeight="5" arcWidth="5" fill="#fffaf3" height="30" layoutX="150.0" layoutY="345.0" stroke="#e0cda0" strokeType="INSIDE" visible="false" width="300" />
-	<Label fx:id="warningLabel" layoutX="175.0" layoutY="347.0" style="-fx-font-size: 16px; " textFill="#4e342d" />
        <ImageView fx:id="factoryPosition" fitHeight="150.0" fitWidth="200.0" layoutX="365.0" layoutY="60.0" pickOnBounds="true" preserveRatio="true">
       </ImageView>
       <ImageView fx:id="lv1Factory" fitHeight="134.0" fitWidth="140.0" layoutX="379.0" layoutY="76.0" pickOnBounds="true" preserveRatio="true" visible="false">
@@ -118,8 +116,8 @@
       <Label layoutX="167.0" layoutY="182.0" text="house" visible="false" />
       <Button fx:id="upgradehousebutton" layoutX="183.0" layoutY="187.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Upgrade" />
       <Label layoutX="432.0" layoutY="234.0" text="market" visible="false" />
-      <Button fx:id="constructmarketbutton" layoutX="225.0" layoutY="349.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Constuct" />
-      <Button fx:id="acceleratemarketbutton" layoutX="225.0" layoutY="349.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Accelerate" visible="false" />
+      <Button fx:id="constructmarketbutton" layoutX="225.0" layoutY="300.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Constuct" />
+      <Button fx:id="acceleratemarketbutton" layoutX="225.0" layoutY="300.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Accelerate" visible="false" />
       <Label layoutX="274.0" layoutY="281.0" text="Sanctuary" visible="false" />
       <Button fx:id="constructSanctuarybutton" layoutX="274.0" layoutY="114.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Constuct" />
       <Button fx:id="accelerateSanctuarybutton" layoutX="274.0" layoutY="114.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Accelerate" visible="false" />
@@ -128,5 +126,7 @@
       <Button fx:id="upgradefactorybutton" layoutX="400.0" layoutY="190.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Upgrade" visible="false"/>
       <Button fx:id="acceleratefactorybutton" layoutX="400.0" layoutY="190.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Accelerate" visible="false"/>
       <Button fx:id="stockPage" layoutX="67.0" layoutY="245.0" mnemonicParsing="false" onAction="#SwitchSceneHandler" text="Visit Invest" prefWidth="80" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;"/>
+      <Rectangle fx:id="warningBox" arcHeight="5" arcWidth="5" fill="#fffaf3" height="30" layoutX="150.0" layoutY="345.0" stroke="#e0cda0" strokeType="INSIDE" visible="false" width="300" />
+	<Label fx:id="warningLabel" layoutX="175.0" layoutY="347.0" style="-fx-font-size: 16px; " textFill="#4e342d" />
    </children>
 </AnchorPane>

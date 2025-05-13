@@ -11,11 +11,19 @@ public class ClickSound {
     }
 
     public static void errorClick() {
-        play("error_sound.mp3", 1);
+        play("error_sound.mp3", 0.8);
     }
 
     public static void endDayClick() {
         play("next_day_sound.mp3", 0.7);
+    }
+    
+    public static void accelerateClick() {
+    	play("accelerate_sound.mp3", 0.7);
+    }
+    
+    public static void upgradeClick() {
+    	play("upgrade_sound.mp3", 0.7);
     }
 
     private static void play(String soundSource, double volume) {

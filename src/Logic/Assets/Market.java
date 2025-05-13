@@ -1,7 +1,5 @@
 package Logic.Assets;
 
-
-
 import Logic.Player.Player;
 import Logic.Type.RealEstateState;
 import Logic.Type.RealEstateType;
@@ -18,7 +16,7 @@ public class Market extends BaseRealEstate implements Profitable{
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
 		this.setIncome(200);
-		this.addImageLevel(imageLevel1); // finishConstructionImage from Pooh
+		this.addImageLevel(imageLevel1);
 		this.setCurrentImage(assetPosition);
 	}
 

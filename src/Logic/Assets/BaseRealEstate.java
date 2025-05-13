@@ -97,6 +97,7 @@ public class BaseRealEstate {
 			Utils.Warning.warning("player don't have enough construction tools",warningLabel, warningBox);
 			return ;
 		}
+		ClickSound.accelerateClick();
 		Player.setConstructionTools(Player.getConstructionTools() - 1);
 		this.setConstructionTime(this.getConstructionTime() - 1);
 		if(getConstructionTime()==0) {

@@ -9,8 +9,8 @@ import Logic.Type.InvestmentType;
 
 public class Player {
 	private static int money = 2000;
-	private static int workers = 100;
-	private static int constructionTools = 100;
+	private static int workers = 0;
+	private static int constructionTools = 0;
 	
 	// getter and setter
 	public static int getMoney() {

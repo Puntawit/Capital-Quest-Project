@@ -1,33 +1,20 @@
 package Application;
 
 import java.io.IOException;
-import java.io.InputStream;
 
 import Logic.Assets.BaseRealEstate;
 import Logic.GameController.GameController;
 import Logic.Player.Player;
-import Logic.Type.RealEstateState;
 import Logic.Type.RealEstateType;
 import Logic.Usage.Upgradable;
 import Utils.ClickSound;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 
 public class MainMap {
 	// Button

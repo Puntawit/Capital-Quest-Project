@@ -2,15 +2,12 @@ package Application;
 
 import java.io.IOException;
 
-import Logic.GameController.GameController;
 import Logic.Item.ConstructionTools;
 import Logic.Item.Worker;
 import Logic.Player.Player;
-import Logic.Type.InvestmentType;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.paint.Color;
@@ -21,11 +18,7 @@ public class StorePage {
     @FXML private ImageView workerImage, toolImage;
     @FXML private Button buyWorkerButton, buyToolButton;
     @FXML private Rectangle warningBox;
-    
-    private int money = 1000;
-    private int workerCount = 0;
-    private int toolCount = 0;
-
+  
     @FXML
     private void initialize() {
         workerImage.setEffect(new DropShadow(5, Color.GRAY));

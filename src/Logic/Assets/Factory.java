@@ -1,7 +1,5 @@
 package Logic.Assets;
 
-
-
 import Logic.Player.Player;
 import Logic.Type.RealEstateState;
 import Logic.Type.RealEstateType;
@@ -14,10 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 
-
-
 public class Factory extends BaseRealEstate implements Profitable, Upgradable, Generable{
-	
 	private int income;
 	private final int MAX_LEVEL = 3;
 	private int currentLevel;
@@ -103,6 +98,7 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 			Utils.Warning.warning("player don't have enough workers",WarningLabel, WarningBox);
 			return ;
 		}
+		ClickSound.upgradeClick();
 		Player.setMoney(Player.getMoney()-this.getRequireMoney());
 		Player.setWorkers(Player.getWorkers()-this.getRequireWorker());
 		this.setCurrentLevel(this.getCurrentLevel() + 1);
@@ -117,6 +113,7 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 	@Override
 	public void accelerate(Label warningLabel, Rectangle warningBox) {
 		super.accelerate(warningLabel, warningBox);
+//		ClickSound.accelerateClick();
 		if(getConstructionTime()==0) {
 			this.setCurrentLevel(getCurrentLevel()+1);
 		}

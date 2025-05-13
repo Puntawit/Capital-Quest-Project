@@ -4,7 +4,6 @@ import Logic.Player.Player;
 import Logic.Type.InvestmentType;
 import Utils.ClickSound;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 
 public class InvestmentAssets {
