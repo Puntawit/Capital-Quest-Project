@@ -13,6 +13,7 @@ import javafx.event.ActionEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.ResourceBundle;
 
@@ -39,7 +40,7 @@ public class AssetDetail implements Initializable{
 		}
 	}
 	
-	private Map<String, AssetInfo> infoMap = new HashMap<>();
+	private Map<String, AssetInfo> infoMap = new LinkedHashMap<>();
 	@Override
 	public void initialize(URL url, ResourceBundle rb) {
 	// ------- Fill data -------

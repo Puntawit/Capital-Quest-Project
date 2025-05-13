@@ -21,7 +21,7 @@
 	<VBox alignment="CENTER" prefHeight="220" prefWidth="140" spacing="10" style=" -fx-background-color: #FFFAF3; -fx-border-color: #E0CDA0; -fx-border-radius: 8; -fx-background-radius: 8;">
 	<ImageView fx:id="imgGold" fitHeight="60" fitWidth="60">
 	<image>
-	<Image url="@../../res/gold.png" />
+	<Image url="gold.png" />
 	</image>
 	</ImageView>
 	<Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;" text="Price: 5000" textFill="#4e342d" />
@@ -33,7 +33,7 @@
 	<VBox alignment="CENTER" prefHeight="220" prefWidth="140" spacing="10" style=" -fx-background-color: #FFFAF3; -fx-border-color: #E0CDA0; -fx-border-radius: 8; -fx-background-radius: 8;">
 	<ImageView fx:id="imgStock" fitHeight="60" fitWidth="60">
 	<image>
-	<Image url="@../../res/stock.png" />
+	<Image url="stock.png" />
 	</image>
 	</ImageView>
 	<Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;" text="Price: 15000" textFill="#4e342d" />
@@ -46,7 +46,7 @@
 	
 	<ImageView fx:id="imgDollar" fitHeight="60" fitWidth="60">
 	<image>
-	<Image url="@../../res/bitcoin.png" />
+	<Image url="bitcoin.png" />
 	</image>
 	</ImageView>
 	<Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;" text="Price: 30000" textFill="#4e342d" />

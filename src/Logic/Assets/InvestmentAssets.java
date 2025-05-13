@@ -16,6 +16,7 @@ public class InvestmentAssets {
 		this.setInvesmentType(invesmentType);
 		this.setPrice(price);
 		this.setCompoundRate((double) compoundRate / 100);
+		this.setValue(0);
 	}
 	
 	public void buy(Label warningLabel,Rectangle warningBox) {

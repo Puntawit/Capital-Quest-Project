@@ -171,7 +171,6 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 		super.updateData(other);
 		if(!(other instanceof Factory)) return ;
 		this.setCurrentLevel(((Factory) other).getCurrentLevel());
-		System.out.println(this.getCurrentLevel());
 		if(this.getCurrentLevel()!=0) {			
 			this.getCurrentImage().setVisible(false);
 			this.setCurrentImage(this.getImageLevel(((Factory) other).getCurrentLevel()));
