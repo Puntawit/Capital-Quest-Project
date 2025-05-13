@@ -78,10 +78,12 @@ public class MainMap {
     		construct(GameController.getAssets().get(AssetsType.HOUSE));
     		alreadyInit = true;
     	}
-		GameController.updateAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
-		GameController.updateAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, lv1House, lv2House, lv3House, housePosition);
-		GameController.updateAssets(AssetsType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, market, market, market, marketPosition);
-		GameController.updateAssets(AssetsType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, sanctuary, sanctuary, sanctuary, sanctuaryPosition);    		    		
+    	else {
+    		GameController.updateAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
+    		GameController.updateAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, acceleratehousebutton, lv1House, lv2House, lv3House, housePosition);
+    		GameController.updateAssets(AssetsType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, market, market, market, marketPosition);
+    		GameController.updateAssets(AssetsType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, sanctuary, sanctuary, sanctuary, sanctuaryPosition);    		    		    		
+    	}
     	initButton();
     	render();
     	updateUI();

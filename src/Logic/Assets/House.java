@@ -30,7 +30,7 @@ public class House extends BaseAssets implements Upgradable, Generable{
 		this.addImageLevel(imageLevel1); // from Pooh
 		this.addImageLevel(imageLevel2); // from Pooh
 		this.addImageLevel(imageLevel3); // from Pooh
-		this.setCurrentImage(assetPosition);
+		this.setCurrentImage(imageLevel1);
 	}
 
 
@@ -124,6 +124,13 @@ public class House extends BaseAssets implements Upgradable, Generable{
 		this.currentLevel = level;
 	}
 
-
+	@Override
+	public void updateData(BaseAssets other) {
+		super.updateData(other);
+		if(!(other instanceof House)) return ;
+		this.setCurrentLevel(((House) other).getCurrentLevel());
+		this.getCurrentImage().setVisible(false);
+		this.setCurrentImage(this.getImageLevel(this.getCurrentLevel()));
+	}
 
 }

@@ -31,41 +31,25 @@ public class GameController {
 	private static Map<InvestmentType, InvestmentAssets> investment = new HashMap();
 	
 	public static void updateAssets(AssetsType type,Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
-//		BaseAssets asset = new BaseAssets(type, AssetsState.UN_CONSTRUCT, 0, 0, assetPosition, constructuctionButton, upgradeButton, accelerationButton);
-		if(type == AssetsType.FACTORY) {
-			Factory asset = new Factory(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
-			asset.setAssetsState(assets.get(type).getAssetsState());
-			asset.setConstructionTime(assets.get(type).getConstructionTime());
-			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
-			if(type == AssetsType.FACTORY) {
-				Factory as = (Factory) assets.get(type);
-				asset.setCurrentLevel(as.getCurrentLevel());
-			}
-			assets.put(type, asset);
+		BaseAssets asset = null;
+		switch (type) {
+			case FACTORY:
+				asset = new Factory(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
+				break;
+			case HOUSE:
+				asset = new House(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
+				break;
+			case MARKET:
+				asset = new Market(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
+				break;
+			case SANCTUARY:
+				asset = new Sanctuary(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);				
+				break;
+			default:
+				break;
 		}
-		if(type == AssetsType.HOUSE) {
-			House asset = new House(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
-			asset.setAssetsState(assets.get(type).getAssetsState());
-			asset.setConstructionTime(assets.get(type).getConstructionTime());
-			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
-			if(type == AssetsType.HOUSE) {
-				House as = (House) assets.get(type);
-				asset.setCurrentLevel(as.getCurrentLevel());
-			}
-			assets.put(type, asset);
-		}
-		if(type == AssetsType.SANCTUARY) {
-			Sanctuary asset = new Sanctuary(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
-			asset.setAssetsState(assets.get(type).getAssetsState());
-			asset.setConstructionTime(assets.get(type).getConstructionTime());
-			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
-			assets.put(type, asset);
-		}
-		if(type == AssetsType.MARKET) {
-			Market asset = new Market(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition);
-			asset.setAssetsState(assets.get(type).getAssetsState());
-			asset.setConstructionTime(assets.get(type).getConstructionTime());
-			asset.getCurrentImage().setImage(assets.get(type).getCurrentImage().getImage());	
+		if (asset != null && assets.get(type) != null) {
+			asset.updateData(assets.get(type));			
 			assets.put(type, asset);
 		}
 	}

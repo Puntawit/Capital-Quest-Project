@@ -148,6 +148,15 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 		// TODO Auto-generated method stub
 		Player.setMoney(Player.getMoney() + this.getIncome());
 	}
+	
+	@Override
+	public void updateData(BaseAssets other) {
+		super.updateData(other);
+		if(!(other instanceof Factory)) return ;
+		this.setCurrentLevel(((Factory) other).getCurrentLevel());
+		this.getCurrentImage().setVisible(false);
+		this.setCurrentImage(this.getImageLevel(this.getCurrentLevel()));
+	}
 
 
 }

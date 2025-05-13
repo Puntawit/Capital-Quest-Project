@@ -104,10 +104,16 @@ public class BaseAssets {
 		this.setConstructionTime(this.getConstructionTime() - 1);
 		if (this.getConstructionTime() == 0) {
 			this.setAssetsState(AssetsState.FINISH_CONSTRUCT);
-			this.getCurrentImage().setImage(this.getImageLevel(1).getImage());
-//			this.getCurrentImage().setVisible(false);
-//			this.setCurrentImage(this.getImageLevel(1));
+//			this.getCurrentImage().setImage(this.getImageLevel(1).getImage());
+			this.getCurrentImage().setVisible(false);
+			this.setCurrentImage(this.getImageLevel(1));
 		}
+	}
+	
+	public void updateData(BaseAssets other) {
+		this.setAssetsState(other.getAssetsState());
+		this.setConstructionTime(other.getConstructionTime());	
+		this.getCurrentImage().setImage(other.getCurrentImage().getImage());
 	}
 	
 	// getter and setter
@@ -177,7 +183,4 @@ public class BaseAssets {
 	public void addImageLevel(ImageView image) {
 		this.imageLevel.add(image);
 	}
-	
-	
-	
 }
