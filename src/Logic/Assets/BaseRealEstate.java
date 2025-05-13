@@ -4,33 +4,34 @@ package Logic.Assets;
 import java.util.ArrayList;
 
 import Logic.Player.Player;
-import Logic.Type.AssetsState;
-import Logic.Type.AssetsType;
+import Logic.Type.RealEstateState;
+import Logic.Type.RealEstateType;
 import Logic.Usage.Upgradable;
+import Utils.ClickSound;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 
-public class BaseAssets {
-	private AssetsType assetsType;
-	private AssetsState assetsState;
+public class BaseRealEstate {
+	private RealEstateType realEstateType;
+	private RealEstateState realEstateState;
 	private int constructionTime;
 	private int price;
 	private ImageView currentImage;
-	private final Image UNDER_CONSTRUCT_IMAGE = (new Image(ClassLoader.getSystemResource("underconstruction-image.png").toString())); // from Pooh
+	private static final Image UNDER_CONSTRUCT_IMAGE = (new Image(ClassLoader.getSystemResource("underconstruction-image.png").toString())); // from Pooh
 	private ArrayList<ImageView> imageLevel;
 	private Button constructuctionButton;
 	private Button upgradeButton;
 	private Button accelerationButton;
 	
 	// Constructor
-	public BaseAssets(AssetsType assetsType, AssetsState assetsState, int constructionTime, int price,
+	public BaseRealEstate(RealEstateType realEstateType, RealEstateState realEstateState, int constructionTime, int price,
 			ImageView currentImage, Button constructuctionButton, Button upgradeButton,
 			Button accelerationButton) {
-		this.setAssetsType(assetsType);
-		this.setAssetsState(assetsState);
+		this.setRealEstateType(realEstateType);
+		this.setRealEstateState(realEstateState);
 		this.setConstructionTime(constructionTime);
 		this.setPrice(price);
 		this.setCurrentImage(currentImage);
@@ -42,13 +43,13 @@ public class BaseAssets {
 	
 	public void render() {
 		this.getCurrentImage().setVisible(true);
-		if (this.getAssetsState() == AssetsState.UN_CONSTRUCT) {
+		if (this.getAssetsState() == RealEstateState.NOT_START) {
 			this.getConstructuctionButton().setVisible(true);
 			this.getUpgradeButton().setVisible(false);
 			this.getAccelerationButton().setVisible(false);
 			return;
 		}
-		else if (this.getAssetsState() == AssetsState.UNDER_CONSTRUCT) {
+		else if (this.getAssetsState() == RealEstateState.UNDER_CONSTRUCT) {
 			this.getCurrentImage().setImage(UNDER_CONSTRUCT_IMAGE);;
 			this.getConstructuctionButton().setVisible(false);
 			this.getUpgradeButton().setVisible(false);
@@ -57,7 +58,7 @@ public class BaseAssets {
 		}
 		this.getConstructuctionButton().setVisible(false);
 		this.getAccelerationButton().setVisible(false);
-		if ((this instanceof Upgradable) && (this.getAssetsState() != AssetsState.MAX_LEVEL_UPGRADE)) {
+		if ((this instanceof Upgradable) && (this.getAssetsState() != RealEstateState.MAX_LEVEL)) {
 			this.getUpgradeButton().setVisible(true);
 			return;
 		}
@@ -65,33 +66,35 @@ public class BaseAssets {
 	}
 	
 	public void build(Label warningLabel, Rectangle warningBox) {
-		if (this.getAssetsType() == AssetsType.HOUSE) return ;
-		if (this.getAssetsState() != AssetsState.UN_CONSTRUCT) {			
+		if (this.getAssetsType() == RealEstateType.HOUSE) return ;
+		if (this.getAssetsState() != RealEstateState.NOT_START) {			
 			return;
 		}
 		if (Player.getMoney() < this.getPrice()) {
 			// Call Warning method (player don't have enough money)
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough money",warningLabel, warningBox);
 			return;
 		}
 		Player.setMoney(Player.getMoney() - this.getPrice());
-		this.setAssetsState(AssetsState.UNDER_CONSTRUCT);
+		this.setRealEstateState(RealEstateState.UNDER_CONSTRUCT);
 		this.getCurrentImage().setImage(UNDER_CONSTRUCT_IMAGE);
 		
 	}
 	
 	public void accelerate(Label warningLabel, Rectangle warningBox) {
-		if (this.getAssetsType() == AssetsType.HOUSE) return ;
-		if (this.getAssetsState() != AssetsState.UNDER_CONSTRUCT) return ;
+		if (this.getAssetsType() == RealEstateType.HOUSE) return ;
+		if (this.getAssetsState() != RealEstateState.UNDER_CONSTRUCT) return ;
 		if (Player.getConstructionTools() <= 0) {
 			// Call Warning method (player don't have enough construction tools)
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough construction tools",warningLabel, warningBox);
 			return ;
 		}
 		Player.setConstructionTools(Player.getConstructionTools() - 1);
 		this.setConstructionTime(this.getConstructionTime() - 1);
 		if(getConstructionTime()==0) {
-			setAssetsState(AssetsState.FINISH_CONSTRUCT);
+			setRealEstateState(RealEstateState.FINISH_CONSTRUCT);
 //			this.getCurrentImage().setImage(this.getImageLevel(2).getImage());
 			this.getCurrentImage().setVisible(false);
 			this.setCurrentImage(this.getImageLevel(1));
@@ -100,34 +103,34 @@ public class BaseAssets {
 	
 	// call after end day
 	public void updateConstructionState() {
-		if (this.getAssetsState() != AssetsState.UNDER_CONSTRUCT) return ;		
+		if (this.getAssetsState() != RealEstateState.UNDER_CONSTRUCT) return ;		
 		this.setConstructionTime(this.getConstructionTime() - 1);
 		if (this.getConstructionTime() == 0) {
-			this.setAssetsState(AssetsState.FINISH_CONSTRUCT);
+			this.setRealEstateState(RealEstateState.FINISH_CONSTRUCT);
 //			this.getCurrentImage().setImage(this.getImageLevel(1).getImage());
 			this.getCurrentImage().setVisible(false);
 			this.setCurrentImage(this.getImageLevel(1));
 		}
 	}
 	
-	public void updateData(BaseAssets other) {
-		this.setAssetsState(other.getAssetsState());
+	public void updateData(BaseRealEstate other) {
+		this.setRealEstateState(other.getAssetsState());
 		this.setConstructionTime(other.getConstructionTime());	
 		this.getCurrentImage().setImage(other.getCurrentImage().getImage());
 	}
 	
 	// getter and setter
-	public AssetsType getAssetsType() {
-		return assetsType;
+	public RealEstateType getAssetsType() {
+		return realEstateType;
 	}
-	public void setAssetsType(AssetsType assetsType) {
-		this.assetsType = assetsType;
+	public void setRealEstateType(RealEstateType assetsType) {
+		this.realEstateType = assetsType;
 	}
-	public AssetsState getAssetsState() {
-		return assetsState;
+	public RealEstateState getAssetsState() {
+		return realEstateState;
 	}
-	public void setAssetsState(AssetsState assetsState) {
-		this.assetsState = assetsState;
+	public void setRealEstateState(RealEstateState assetsState) {
+		this.realEstateState = assetsState;
 	}
 	public int getConstructionTime() {
 		return constructionTime;

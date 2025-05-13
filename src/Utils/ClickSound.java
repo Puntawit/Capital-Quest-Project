@@ -11,7 +11,7 @@ public class ClickSound {
     }
 
     public static void errorClick() {
-        play("error_sound.wav", 1);
+        play("error_sound.mp3", 1);
     }
 
     public static void endDayClick() {

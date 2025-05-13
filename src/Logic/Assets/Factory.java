@@ -3,11 +3,12 @@ package Logic.Assets;
 
 
 import Logic.Player.Player;
-import Logic.Type.AssetsState;
-import Logic.Type.AssetsType;
+import Logic.Type.RealEstateState;
+import Logic.Type.RealEstateType;
 import Logic.Usage.Generable;
 import Logic.Usage.Profitable;
 import Logic.Usage.Upgradable;
+import Utils.ClickSound;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -15,7 +16,7 @@ import javafx.scene.shape.Rectangle;
 
 
 
-public class Factory extends BaseAssets implements Profitable, Upgradable, Generable{
+public class Factory extends BaseRealEstate implements Profitable, Upgradable, Generable{
 	
 	private int income;
 	private final int MAX_LEVEL = 3;
@@ -24,7 +25,7 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 	private int requireMoney;
 
 	public Factory(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
-		super(AssetsType.FACTORY, AssetsState.UN_CONSTRUCT, 8, 1500, new ImageView(), constructuctionButton, upgradeButton,
+		super(RealEstateType.FACTORY, RealEstateState.NOT_START, 8, 1500, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
 		this.setIncome(200);
@@ -39,8 +40,7 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 
 	@Override
 	public void generate() {
-		// TODO Auto-generated method stub
-		if (this.getAssetsState() != AssetsState.FINISH_CONSTRUCT || this.getAssetsState() != AssetsState.MAX_LEVEL_UPGRADE) return ;
+		if (this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT || this.getAssetsState() != RealEstateState.MAX_LEVEL) return ;
 		if (this.getCurrentLevel() == 1) {
 			Player.setConstructionTools(Player.getConstructionTools() + 30);
 		}
@@ -54,27 +54,23 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 
 	@Override
 	public int getMAX_LEVEL() {
-		// TODO Auto-generated method stub
 		return this.MAX_LEVEL;
 	}
 
 
 	@Override
 	public int getRequireWorker() {
-		// TODO Auto-generated method stub
 		return this.requireWorker;
 	}
 
 	@Override
 	public void setRequireWorker(int requireWorker) {
-		// TODO Auto-generated method stub
 		if (requireWorker < 0) requireWorker = 0;
 		this.requireWorker = requireWorker;
 	}
 
 	@Override
 	public int getRequireMoney() {
-		// TODO Auto-generated method stub
 		return this.requireMoney;
 	}
 
@@ -87,17 +83,20 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 
 	@Override
 	public void upgrade(Label WarningLabel, Rectangle WarningBox) {
-		if ((this.getAssetsState() != AssetsState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 0)) return ;
+		if ((this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 0)) return ;
 		
 		if (Player.getMoney() < this.getRequireMoney() && Player.getWorkers() < this.getRequireWorker()) {
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough money and workers",WarningLabel, WarningBox);
 			return ;
 		}
 		else if (Player.getMoney() < this.getRequireMoney()) {
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough money",WarningLabel, WarningBox);
 			return ;
 		}
 		else if (Player.getWorkers() < this.getRequireWorker()) {
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough workers",WarningLabel, WarningBox);
 			return ;
 		}
@@ -107,7 +106,7 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 		this.getCurrentImage().setVisible(false);
 		this.setCurrentImage(this.getImageLevel(this.getCurrentLevel()));
 		if(this.currentLevel==this.MAX_LEVEL) {
-			this.setAssetsState(AssetsState.MAX_LEVEL_UPGRADE);
+			this.setRealEstateState(RealEstateState.MAX_LEVEL);
 			return ;
 		}
 	}
@@ -162,7 +161,7 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 	}
 	
 	@Override
-	public void updateData(BaseAssets other) {
+	public void updateData(BaseRealEstate other) {
 		super.updateData(other);
 		if(!(other instanceof Factory)) return ;
 		this.setCurrentLevel(((Factory) other).getCurrentLevel());

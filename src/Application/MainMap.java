@@ -3,11 +3,11 @@ package Application;
 import java.io.IOException;
 import java.io.InputStream;
 
-import Logic.Assets.BaseAssets;
+import Logic.Assets.BaseRealEstate;
 import Logic.GameController.GameController;
 import Logic.Player.Player;
-import Logic.Type.AssetsState;
-import Logic.Type.AssetsType;
+import Logic.Type.RealEstateState;
+import Logic.Type.RealEstateType;
 import Logic.Usage.Upgradable;
 import Utils.ClickSound;
 import javafx.event.ActionEvent;
@@ -71,17 +71,17 @@ public class MainMap {
     	warningBox.setVisible(false);
     	warningLabel.setText("");
     	if(!alreadyInit) {
-    		GameController.initAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
-    		GameController.initAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, new Button(), lv1House, lv2House, lv3House, housePosition);
-	    	GameController.initAssets(AssetsType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, market, market, market, marketPosition);
-	    	GameController.initAssets(AssetsType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, sanctuary, sanctuary, sanctuary, sanctuaryPosition);    		
+    		GameController.initAssets(RealEstateType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
+    		GameController.initAssets(RealEstateType.HOUSE, new Button(), upgradehousebutton, new Button(), lv1House, lv2House, lv3House, housePosition);
+	    	GameController.initAssets(RealEstateType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, market, market, market, marketPosition);
+	    	GameController.initAssets(RealEstateType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, sanctuary, sanctuary, sanctuary, sanctuaryPosition);    		
     		alreadyInit = true;
     	}
     	else {
-    		GameController.updateAssets(AssetsType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
-    		GameController.updateAssets(AssetsType.HOUSE, new Button(), upgradehousebutton, new Button(), lv1House, lv2House, lv3House, housePosition);
-    		GameController.updateAssets(AssetsType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, market, market, market, marketPosition);
-    		GameController.updateAssets(AssetsType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, sanctuary, sanctuary, sanctuary, sanctuaryPosition);    		    		    		
+    		GameController.updateAssets(RealEstateType.FACTORY, constructfactorybutton, upgradefactorybutton, acceleratefactorybutton, lv1Factory, lv2Factory, lv3Factory, factoryPosition);
+    		GameController.updateAssets(RealEstateType.HOUSE, new Button(), upgradehousebutton, new Button(), lv1House, lv2House, lv3House, housePosition);
+    		GameController.updateAssets(RealEstateType.MARKET, constructmarketbutton, new Button(), acceleratemarketbutton, market, market, market, marketPosition);
+    		GameController.updateAssets(RealEstateType.SANCTUARY, constructSanctuarybutton, new Button(), accelerateSanctuarybutton, sanctuary, sanctuary, sanctuary, sanctuaryPosition);    		    		    		
     	}
     	initButton();
     	render();
@@ -90,17 +90,17 @@ public class MainMap {
     }
     
     public void initButton() {
-    	upgradehousebutton.setOnAction(e -> upgrade(GameController.getAssets().get(AssetsType.HOUSE)));
-    	upgradefactorybutton.setOnAction(e -> upgrade(GameController.getAssets().get(AssetsType.FACTORY)));
-    	acceleratefactorybutton.setOnAction(e -> accerlerate(GameController.getAssets().get(AssetsType.FACTORY)));
-    	acceleratemarketbutton.setOnAction(e -> accerlerate(GameController.getAssets().get(AssetsType.MARKET)));
-    	accelerateSanctuarybutton.setOnAction(e -> accerlerate(GameController.getAssets().get(AssetsType.SANCTUARY)));
-    	constructfactorybutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.FACTORY)));
-    	constructmarketbutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.MARKET)));
-    	constructSanctuarybutton.setOnAction(e -> construct(GameController.getAssets().get(AssetsType.SANCTUARY)));    	
+    	upgradehousebutton.setOnAction(e -> upgrade(GameController.getAssets().get(RealEstateType.HOUSE)));
+    	upgradefactorybutton.setOnAction(e -> upgrade(GameController.getAssets().get(RealEstateType.FACTORY)));
+    	acceleratefactorybutton.setOnAction(e -> accerlerate(GameController.getAssets().get(RealEstateType.FACTORY)));
+    	acceleratemarketbutton.setOnAction(e -> accerlerate(GameController.getAssets().get(RealEstateType.MARKET)));
+    	accelerateSanctuarybutton.setOnAction(e -> accerlerate(GameController.getAssets().get(RealEstateType.SANCTUARY)));
+    	constructfactorybutton.setOnAction(e -> construct(GameController.getAssets().get(RealEstateType.FACTORY)));
+    	constructmarketbutton.setOnAction(e -> construct(GameController.getAssets().get(RealEstateType.MARKET)));
+    	constructSanctuarybutton.setOnAction(e -> construct(GameController.getAssets().get(RealEstateType.SANCTUARY)));    	
     }
     
-    public void upgrade(BaseAssets assets) {
+    public void upgrade(BaseRealEstate assets) {
     	if (assets instanceof Upgradable) {
     		((Upgradable) assets).upgrade(warningLabel, warningBox);
     		updateUI();
@@ -109,18 +109,18 @@ public class MainMap {
     }
     
     public void render() {
-    	for (BaseAssets asset : GameController.getAssets().values()) {
+    	for (BaseRealEstate asset : GameController.getAssets().values()) {
     		asset.render();
     	}
     }
     
-    public void construct(BaseAssets assets) {
+    public void construct(BaseRealEstate assets) {
     	assets.build(warningLabel, warningBox);
     	updateUI();
     	render();
     }
     
-    public void accerlerate(BaseAssets assets) {
+    public void accerlerate(BaseRealEstate assets) {
     	assets.accelerate(warningLabel, warningBox);
     	updateUI();
     	render();
@@ -140,7 +140,7 @@ public class MainMap {
     	GameController.endDay();
     	
     	if (GameController.isEndGame()) {
-    		// end game function
+    		Main.SwitchScene("endGame.fxml");
     		return ;
     	}
     	ClickSound.endDayClick();

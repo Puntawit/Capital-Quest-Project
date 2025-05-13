@@ -8,6 +8,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
@@ -26,7 +27,8 @@ public class Main extends Application{
         backgroundMusicPlayer.play();
 		try {
 			setStage(mainStage);
-			mainStage.setTitle("NEW-HORIZON CITY");
+			Main.stage.getIcons().add(new Image(ClassLoader.getSystemResource("game-logo.png").toString()));
+			mainStage.setTitle("CapitalQuest");
 			mainStage.setResizable(false);
 			SwitchScene("mainMenuPage.fxml");
 			mainStage.show();

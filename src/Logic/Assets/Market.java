@@ -3,18 +3,18 @@ package Logic.Assets;
 
 
 import Logic.Player.Player;
-import Logic.Type.AssetsState;
-import Logic.Type.AssetsType;
+import Logic.Type.RealEstateState;
+import Logic.Type.RealEstateType;
 import Logic.Usage.Profitable;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
-public class Market extends BaseAssets implements Profitable{
+public class Market extends BaseRealEstate implements Profitable{
 	
 	private int income;
 	
 	public Market(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
-		super(AssetsType.MARKET, AssetsState.UN_CONSTRUCT, 4, 1000, new ImageView(), constructuctionButton, upgradeButton,
+		super(RealEstateType.MARKET, RealEstateState.NOT_START, 4, 1000, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
 		this.setIncome(200);

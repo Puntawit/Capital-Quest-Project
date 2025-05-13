@@ -1,6 +1,7 @@
 package Logic.Item;
 
 import Logic.Player.Player;
+import Utils.ClickSound;
 import javafx.scene.control.Label;
 import javafx.scene.shape.Rectangle;
 
@@ -21,6 +22,7 @@ public class ConstructionTools extends BaseItem{
 	public void buyItem(Label warningLabel, Rectangle warningBox) {
 		if (Player.getMoney() < PRICE) {
 			// call warning method from pooh
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough money",warningLabel, warningBox);
 			return ;
 		}

@@ -2,6 +2,7 @@ package Logic.Assets;
 
 import Logic.Player.Player;
 import Logic.Type.InvestmentType;
+import Utils.ClickSound;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
@@ -21,6 +22,7 @@ public class InvestmentAssets {
 	public void buy(Label warningLabel,Rectangle warningBox) {
 		if (Player.getMoney() < this.getPrice()) {
 			// call warning functions
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough money",warningLabel, warningBox);
 			return ;
 		}

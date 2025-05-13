@@ -66,53 +66,53 @@
       </ImageView>
       <ImageView fx:id="lv1Factory" fitHeight="134.0" fitWidth="140.0" layoutX="379.0" layoutY="76.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="factory-level-1-nobg.png" />
+            <Image url="factory-level-1.png" />
          </image>
       </ImageView>
       <ImageView fx:id="lv2Factory" fitHeight="134.0" fitWidth="140.0" layoutX="379.0" layoutY="76.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="factory-level-2-nobg.png" />
+            <Image url="factory-level-2.png" />
          </image>
       </ImageView>
       <ImageView fx:id="lv3Factory" fitHeight="171.0" fitWidth="209.0" layoutX="356.0" layoutY="56.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="factory-level-3-nobg.png"  />
+            <Image url="factory-level-3.png"  />
          </image>
       </ImageView>
       <ImageView fx:id="housePosition" fitHeight="90.0" fitWidth="167.0" layoutX="200" layoutY="79.0" pickOnBounds="true" preserveRatio="true" visible="false">
       </ImageView>
       <ImageView fx:id="lv1House" fitHeight="91.0" fitWidth="92.0" layoutX="163.0" layoutY="96.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="house-level-1-nobg.png" />
+            <Image url="house-level-1.png" />
          </image>
       </ImageView>
       <ImageView fx:id="lv2House" fitHeight="104.0" fitWidth="102.0" layoutX="158.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="house-level-2-nobg.png" />
+            <Image url="house-level-2.png" />
          </image>
       </ImageView>
       <ImageView fx:id="lv3House" fitHeight="134.0" fitWidth="140.0" layoutX="130.0" layoutY="60.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="house-level-3-nobg.png" />
+            <Image url="house-level-3.png" />
          </image>
       </ImageView>
       <ImageView fx:id="investmentShop" fitHeight="82.0" fitWidth="77.0" layoutX="71.0" layoutY="174.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="invest-shop-nobg.png" />
+            <Image url="invest-shop.png" />
          </image>
       </ImageView>
       <ImageView fx:id="marketPosition" fitHeight="150.0" fitWidth="150.0" layoutX="197.0" layoutY="227.0" pickOnBounds="true" preserveRatio="true" visible="false">
       </ImageView>
       <ImageView fx:id="market" fitHeight="150.0" fitWidth="150.0" layoutX="197.0" layoutY="227.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="market-nobg.png" />
+            <Image url="market.png" />
          </image>
       </ImageView>
       <ImageView fx:id="sanctuaryPosition" fitHeight="134.0" fitWidth="143.0" layoutX="233.0" layoutY="-7.0" pickOnBounds="true" preserveRatio="true" visible="false">
       </ImageView>
       <ImageView fx:id="sanctuary" fitHeight="134.0" fitWidth="143.0" layoutX="233.0" layoutY="-7.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="sanctuary-nobg.png" />
+            <Image url="sanctuary.png" />
          </image>
       </ImageView>
       <Label layoutX="167.0" layoutY="182.0" text="house" visible="false" />

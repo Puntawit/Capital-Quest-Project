@@ -1,6 +1,6 @@
 package Logic.Type;
 
-public enum AssetsType {
+public enum RealEstateType {
 	MARKET,
 	FACTORY,
 	HOUSE,

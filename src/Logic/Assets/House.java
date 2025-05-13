@@ -3,16 +3,17 @@ package Logic.Assets;
 
 
 import Logic.Player.Player;
-import Logic.Type.AssetsState;
-import Logic.Type.AssetsType;
+import Logic.Type.RealEstateState;
+import Logic.Type.RealEstateType;
 import Logic.Usage.Generable;
 import Logic.Usage.Upgradable;
+import Utils.ClickSound;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 
-public class House extends BaseAssets implements Upgradable, Generable{
+public class House extends BaseRealEstate implements Upgradable, Generable{
 	
 	private final int MAX_LEVEL = 3;
 	private int currentLevel;
@@ -21,7 +22,7 @@ public class House extends BaseAssets implements Upgradable, Generable{
 	
 
 	public House(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
-		super(AssetsType.HOUSE, AssetsState.FINISH_CONSTRUCT, 0, 0, imageLevel1, constructuctionButton, upgradeButton,
+		super(RealEstateType.HOUSE, RealEstateState.FINISH_CONSTRUCT, 0, 0, imageLevel1, constructuctionButton, upgradeButton,
 				accelerationButton); // level1OfHouse, constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
 		this.setCurrentLevel(1);
@@ -37,7 +38,7 @@ public class House extends BaseAssets implements Upgradable, Generable{
 	@Override
 	public void generate() {
 		// TODO Auto-generated method stub
-		if (this.getAssetsState() != AssetsState.FINISH_CONSTRUCT || this.getAssetsState() != AssetsState.MAX_LEVEL_UPGRADE) return ;
+		if (this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT || this.getAssetsState() != RealEstateState.MAX_LEVEL) return ;
 		if (this.getCurrentLevel() == 1) {
 			Player.setWorkers(Player.getWorkers() + 10);
 		}
@@ -51,17 +52,20 @@ public class House extends BaseAssets implements Upgradable, Generable{
 
 	@Override
 	public void upgrade(Label WarningLabel, Rectangle WarningBox) {
-		if ((this.getAssetsState() != AssetsState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 1)) return ;
+		if ((this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 1)) return ;
 		
 		if (Player.getMoney() < this.getRequireMoney() && Player.getWorkers() < this.getRequireWorker()) {
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough money and workers",WarningLabel, WarningBox);
 			return ;
 		}
 		else if (Player.getMoney() < this.getRequireMoney()) {
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough money",WarningLabel, WarningBox);
 			return ;
 		}
 		else if (Player.getWorkers() < this.getRequireWorker()) {
+			ClickSound.errorClick();
 			Utils.Warning.warning("player don't have enough workers",WarningLabel, WarningBox);
 			return ;
 		}
@@ -71,7 +75,7 @@ public class House extends BaseAssets implements Upgradable, Generable{
 		this.getCurrentImage().setVisible(false);
 		this.setCurrentImage(this.getImageLevel(this.getCurrentLevel()));
 		if(this.currentLevel==this.MAX_LEVEL) {
-			this.setAssetsState(AssetsState.MAX_LEVEL_UPGRADE);
+			this.setRealEstateState(RealEstateState.MAX_LEVEL);
 			return ;
 		}
 	}
@@ -125,7 +129,7 @@ public class House extends BaseAssets implements Upgradable, Generable{
 	}
 
 	@Override
-	public void updateData(BaseAssets other) {
+	public void updateData(BaseRealEstate other) {
 		super.updateData(other);
 		if(!(other instanceof House)) return ;
 		this.setCurrentLevel(((House) other).getCurrentLevel());
