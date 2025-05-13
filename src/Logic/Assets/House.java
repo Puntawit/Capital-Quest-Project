@@ -120,7 +120,7 @@ public class House extends BaseAssets implements Upgradable, Generable{
 	public void setCurrentLevel(int level) {
 		// TODO Auto-generated method stub
 		if (level > this.getMAX_LEVEL()) level = this.getMAX_LEVEL();
-		else if (level < 1) level = 1;
+		else if (level < 0) level = 0;
 		this.currentLevel = level;
 	}
 

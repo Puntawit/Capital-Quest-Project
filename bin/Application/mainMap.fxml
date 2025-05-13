@@ -14,45 +14,62 @@
             <Image url="map.png" />
          </image>
       </ImageView>
-      <Button fx:id="storePage" layoutX="517.0" layoutY="325.0" onAction="#SwitchSceneHandler" maxHeight="60.0" maxWidth="60.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="60.0" style="-fx-shape: &quot;M25,0 A25,25 0 1,1 24.9,0 Z&quot;; -fx-background-radius: 100%; -fx-min-width: 50px; -fx-min-height: 50px; -fx-max-width: 50px; -fx-max-height: 50px;">
+      <Button fx:id="storePage" layoutX="25" layoutY="325.0" onAction="#SwitchSceneHandler" maxHeight="60.0" maxWidth="60.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="60.0" style="-fx-shape: &quot;M25,0 A25,25 0 1,1 24.9,0 Z&quot;; -fx-background-radius: 100%; -fx-min-width: 50px; -fx-min-height: 50px; -fx-max-width: 50px; -fx-max-height: 50px;">
 	      <graphic>
-	        <ImageView fitWidth="50" fitHeight="50">
+	        <ImageView fitWidth="62" fitHeight="62">
 	            <image>
 		            <Image url="shoppingcart.png" />
 	            </image>
 	        </ImageView>
 	    </graphic> 
       </Button>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="101.0" layoutX="410.0" layoutY="8.0" stroke="BLACK" strokeType="INSIDE" width="184.0" />
-	<Label fx:id="moneyLabel" layoutX="431.0" layoutY="21.0" text="Money:" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
-	<Label fx:id="workerLabel" layoutX="430.0" layoutY="50.0" text="Worker:" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
-	<Label fx:id="toolLabel" layoutX="430.0" layoutY="77.0" text="Construction Tool:" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
-      
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="62.0" layoutX="14.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="152.0" />
-		<Label fx:id="dayLabel" layoutX="90.0" layoutY="21.0" text="Day:1" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
-		<ImageView fitHeight="50.0" fitWidth="52.0" layoutX="25.0" layoutY="16.0" preserveRatio="true">
-		   <image>
-		      <Image url="/sun.png" />
-		   </image>
-		</ImageView>
-		<Button fx:id="EndDayButton" layoutX="90.0" layoutY="38.0" text="End Day" mnemonicParsing="false" style="-fx-font-weight: bold;" onAction="#Endday"/>
-      
-      
-      <Button fx:id="assetDetail" layoutX="24.0" layoutY="357.0" mnemonicParsing="false" onAction="#SwitchSceneHandler" text="Asset Detail" />
-      <Button fx:id="stockPage" layoutX="83.0" layoutY="238.0" mnemonicParsing="false" onAction="#SwitchSceneHandler" text="Visit Stock" />
-      <Rectangle fx:id="warningBox" visible="false" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="30.0" layoutX="150.0" layoutY="350.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
-      <Label fx:id="warningLabel"
-       layoutX="200" layoutY="350"
-       text=""
-       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;"/>
-       <ImageView fx:id="factoryPosition" fitHeight="150.0" fitWidth="200.0" layoutX="357.0" layoutY="52.0" pickOnBounds="true" preserveRatio="true">
+      <Button fx:id="assetDetail" layoutX="530" layoutY="15.0" onAction="#SwitchSceneHandler" maxHeight="60.0" maxWidth="60.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="60.0" style="-fx-shape: &quot;M25,0 A25,25 0 1,1 24.9,0 Z&quot;; -fx-background-radius: 100%; -fx-min-width: 50px; -fx-min-height: 50px; -fx-max-width: 50px; -fx-max-height: 50px;">
+	      <graphic>
+	        <ImageView fitWidth="62" fitHeight="62">
+	            <image>
+		            <Image url="asset-detail-icon.png" />
+	            </image>
+	        </ImageView>
+	    </graphic> 
+      </Button>
+      <Rectangle fx:id="resourcesBg" arcHeight="16" arcWidth="16" fill="#FFF4DB" height="110" layoutX="420.0" layoutY="275.0" stroke="#E0CDA0" strokeWidth="2" width="171.0" />
+      <ImageView fx:id="moneyIcon" fitHeight="33.0" fitWidth="33.0" layoutX="430.0" layoutY="280.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="money-icon.png" />
+         </image></ImageView>
+      <Label fx:id="moneyLabel" layoutX="463.0" layoutY="288.0" prefWidth="158.0" style="-fx-font-family: 'Segoe UI'; -fx-font-size: 14px; -fx-text-fill: #4E342D;" text="Money: 150000" />
+      <ImageView fx:id="workerIcon" fitHeight="33.0" fitWidth="33.0" layoutX="430.0" layoutY="314.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="worker-icon.png" />
+         </image></ImageView>
+      <Label fx:id="workerLabel" layoutX="463.0" layoutY="322.0" style="-fx-font-family: 'Segoe UI'; -fx-font-size: 14; -fx-text-fill: #4E342D;" text="Worker: 1" />
+      <ImageView fx:id="toolIcon" fitHeight="33.0" fitWidth="33.0" layoutX="430.0" layoutY="348.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="construction-tool-icon.png" />
+         </image></ImageView>
+      <Label fx:id="toolLabel" layoutX="463.0" layoutY="355.0" style="-fx-font-family: 'Segoe UI'; -fx-font-size: 14; -fx-text-fill: #4E342D;" text="Tool: 100" />
+   
+      <!-- Sun icon -->
+      <Rectangle fx:id="endDayBg" arcHeight="10" arcWidth="10" fill="#FFF4DB" height="62" layoutX="7.0" layoutY="8.0" stroke="#E0CDA0" strokeWidth="2" width="152" x="0" y="0" />
+	  <ImageView fx:id="sunIcon" fitHeight="50" fitWidth="50" layoutX="15.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+	    <image>
+	      <Image url="sun.png" />
+	    </image>
+	  </ImageView>
+  		<!-- Day label -->
+  		<Label fx:id="dayLabel" layoutX="88.0" layoutY="15.0" style="            -fx-font-family: 'Segoe UI';            -fx-font-size: 16px;            -fx-font-weight: bold;            -fx-text-fill: #4E342D;" text="Day: 1" />
+  		<!-- End Day button -->
+  	  <Button fx:id="EndDayButton" layoutX="77.0" layoutY="38.0" prefHeight="22" prefWidth="70" style="-fx-background-color: #FFD966; -fx-background-radius: 4; -fx-text-fill: #4E342D; -fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-font-weight: bold;" text="End Day" onAction="#Endday"/>
+      <Rectangle fx:id="warningBox" arcHeight="5" arcWidth="5" fill="#fffaf3" height="30" layoutX="150.0" layoutY="345.0" stroke="#e0cda0" strokeType="INSIDE" visible="false" width="300" />
+	<Label fx:id="warningLabel" layoutX="175.0" layoutY="347.0" style="-fx-font-size: 16px; " textFill="#4e342d" />
+       <ImageView fx:id="factoryPosition" fitHeight="150.0" fitWidth="200.0" layoutX="365.0" layoutY="60.0" pickOnBounds="true" preserveRatio="true">
       </ImageView>
-      <ImageView fx:id="lv1Factory" fitHeight="134.0" fitWidth="140.0" layoutX="339.0" layoutY="56.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv1Factory" fitHeight="134.0" fitWidth="140.0" layoutX="379.0" layoutY="76.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="factory-level-1-nobg.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="lv2Factory" fitHeight="134.0" fitWidth="140.0" layoutX="339.0" layoutY="56.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="lv2Factory" fitHeight="134.0" fitWidth="140.0" layoutX="379.0" layoutY="76.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="factory-level-2-nobg.png" />
          </image>
@@ -99,17 +116,17 @@
          </image>
       </ImageView>
       <Label layoutX="167.0" layoutY="182.0" text="house" visible="false" />
-      <Button fx:id="upgradehousebutton" layoutX="183.0" layoutY="187.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" />
-      <Button fx:id="acceleratehousebutton" layoutX="183.0" layoutY="187.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
+      <Button fx:id="upgradehousebutton" layoutX="183.0" layoutY="187.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Upgrade" />
       <Label layoutX="432.0" layoutY="234.0" text="market" visible="false" />
-      <Button fx:id="constructmarketbutton" layoutX="238.0" layoutY="349.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" />
-      <Button fx:id="acceleratemarketbutton" layoutX="238.0" layoutY="349.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
+      <Button fx:id="constructmarketbutton" layoutX="225.0" layoutY="349.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Constuct" />
+      <Button fx:id="acceleratemarketbutton" layoutX="225.0" layoutY="349.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Accelerate" visible="false" />
       <Label layoutX="274.0" layoutY="281.0" text="Sanctuary" visible="false" />
-      <Button fx:id="constructSanctuarybutton" layoutX="274.0" layoutY="114.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" />
-      <Button fx:id="accelerateSanctuarybutton" layoutX="274.0" layoutY="114.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" />
+      <Button fx:id="constructSanctuarybutton" layoutX="274.0" layoutY="114.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Constuct" />
+      <Button fx:id="accelerateSanctuarybutton" layoutX="274.0" layoutY="114.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Accelerate" visible="false" />
       <Label layoutX="319.0" layoutY="164.0" text="factory" visible="false" />
-      <Button fx:id="constructfactorybutton" layoutX="380.0" layoutY="177.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="constuct" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
-      <Button fx:id="upgradefactorybutton" layoutX="380.0" layoutY="177.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="upgrade" visible="false" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
-      <Button fx:id="acceleratefactorybutton" layoutX="380.0" layoutY="177.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="75.0" text="accelerate" visible="false" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      <Button fx:id="constructfactorybutton" layoutX="400.0" layoutY="190.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Constuct"/>
+      <Button fx:id="upgradefactorybutton" layoutX="400.0" layoutY="190.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Upgrade" visible="false"/>
+      <Button fx:id="acceleratefactorybutton" layoutX="400.0" layoutY="190.0" mnemonicParsing="false" prefWidth="75" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;" text="Accelerate" visible="false"/>
+      <Button fx:id="stockPage" layoutX="67.0" layoutY="245.0" mnemonicParsing="false" onAction="#SwitchSceneHandler" text="Visit Invest" prefWidth="80" prefHeight="20" style="-fx-background-color: #FFF4DB;-fx-background-radius: 6;-fx-text-fill: #4E342D;-fx-font-family: 'Segoe UI';-fx-font-size: 12px;-fx-font-weight: bold;"/>
    </children>
 </AnchorPane>

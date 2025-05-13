@@ -87,21 +87,17 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 
 	@Override
 	public void upgrade(Label WarningLabel, Rectangle WarningBox) {
-		// TODO Auto-generated method stub
-		if ((this.getAssetsState() != AssetsState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 1)) return ;
+		if ((this.getAssetsState() != AssetsState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 0)) return ;
 		
 		if (Player.getMoney() < this.getRequireMoney() && Player.getWorkers() < this.getRequireWorker()) {
-			// Call warning from Pooh
 			Utils.Warning.warning("player don't have enough money and workers",WarningLabel, WarningBox);
 			return ;
 		}
 		else if (Player.getMoney() < this.getRequireMoney()) {
-			// Call warning from Pooh
 			Utils.Warning.warning("player don't have enough money",WarningLabel, WarningBox);
 			return ;
 		}
 		else if (Player.getWorkers() < this.getRequireWorker()) {
-			// Call warning from Pooh
 			Utils.Warning.warning("player don't have enough workers",WarningLabel, WarningBox);
 			return ;
 		}
@@ -113,6 +109,22 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 		if(this.currentLevel==this.MAX_LEVEL) {
 			this.setAssetsState(AssetsState.MAX_LEVEL_UPGRADE);
 			return ;
+		}
+	}
+	
+	@Override
+	public void accelerate(Label warningLabel, Rectangle warningBox) {
+		super.accelerate(warningLabel, warningBox);
+		if(getConstructionTime()==0) {
+			this.setCurrentLevel(getCurrentLevel()+1);
+		}
+	}
+	
+	@Override
+	public void updateConstructionState() {
+		super.updateConstructionState();
+		if (this.getConstructionTime() == 0) {
+			this.setCurrentLevel(getCurrentLevel()+1);			
 		}
 	}
 
@@ -139,7 +151,7 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 	public void setCurrentLevel(int level) {
 		// TODO Auto-generated method stub
 		if (level > this.getMAX_LEVEL()) level = this.getMAX_LEVEL();
-		else if (level < 1) level = 1;
+		else if (level < 0) level = 0;
 		this.currentLevel = level;
 	}
 
@@ -154,8 +166,11 @@ public class Factory extends BaseAssets implements Profitable, Upgradable, Gener
 		super.updateData(other);
 		if(!(other instanceof Factory)) return ;
 		this.setCurrentLevel(((Factory) other).getCurrentLevel());
-		this.getCurrentImage().setVisible(false);
-		this.setCurrentImage(this.getImageLevel(this.getCurrentLevel()));
+		System.out.println(this.getCurrentLevel());
+		if(this.getCurrentLevel()!=0) {			
+			this.getCurrentImage().setVisible(false);
+			this.setCurrentImage(this.getImageLevel(((Factory) other).getCurrentLevel()));
+		}
 	}
 
 

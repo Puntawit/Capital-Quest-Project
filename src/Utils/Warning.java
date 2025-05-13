@@ -8,7 +8,6 @@ public class Warning {
 	public static void warning(String message, Label WarningText, Rectangle WarningBox) {
         new Thread(() -> {
             Platform.runLater(() -> {
-            	System.out.println(message);
                 WarningText.setText(message);
                 WarningBox.setVisible(true);
             });

@@ -9,80 +9,53 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-
-<AnchorPane prefHeight="400" prefWidth="600"
-            xmlns="http://javafx.com/javafx/23.0.1"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Application.StockPage"
-            style="-fx-background-color: #eaeaea;">
+<AnchorPane prefHeight="400" prefWidth="600" style="-fx-background-color: #FFF4DB;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Application.StockPage">
 
     <!-- Back Button -->
-    <Button fx:id="BackmainMap"
-        layoutX="520" layoutY="10"
-        onAction="#SwitchSceneHandler"
-        text="Back"
-        style="-fx-font-size: 14px; -fx-background-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;" />
-
-    <!-- Money Display -->
-    <Label fx:id="moneyLabel" layoutX="10" layoutY="10"
-           text="Money: $10000"
-           style="-fx-font-size: 16px; -fx-font-weight: bold;" />
-
-    <!-- Centering Container -->
-    <VBox layoutX="0" layoutY="0" prefWidth="600" prefHeight="400" alignment="CENTER" pickOnBounds="false">
-        <HBox spacing="40" alignment="CENTER">
-
-            <!-- Investment 1 -->
-            <VBox alignment="CENTER" spacing="10"
-                  style="-fx-background-color: #f9f9f9; -fx-padding: 12; -fx-border-color: #ccc; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;">
-                <ImageView fx:id="imgGold" fitHeight="80" fitWidth="80">
-                    <image>
-                        <Image url="@../../res/gold.png" />
-                    </image>
-                </ImageView>
-                <Label text="Price: 5000" style="-fx-font-weight: bold;" />
-                <Label text="Income Rate: 5%" />
-                <Button fx:id="buyGold" onAction="#buyInvestment" text="Buy"
-                        style="-fx-background-color: #ffc107; -fx-text-fill: black; -fx-font-weight: bold; -fx-background-radius: 5;" />
-                <Label fx:id="goldLabel" text="have: 3" />
-            </VBox>
-
-            <!-- Investment 2 -->
-            <VBox alignment="CENTER" spacing="10"
-                  style="-fx-background-color: #f9f9f9; -fx-padding: 12; -fx-border-color: #ccc; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;">
-                <ImageView fx:id="imgStock" fitHeight="80" fitWidth="80">
-                    <image>
-                        <Image url="@../../res/stock.png" />
-                    </image>
-                </ImageView>
-                <Label text="Price: 500" style="-fx-font-weight: bold;" />
-                <Label text="Income Rate: 1%" />
-                <Button fx:id="buyStock" onAction="#buyInvestment" text="Buy"
-                        style="-fx-background-color: #90caf9; -fx-text-fill: black; -fx-font-weight: bold; -fx-background-radius: 5;" />
-                <Label fx:id="stockLabel" text="have: 3" />
-            </VBox>
-
-            <!-- Investment 3 -->
-            <VBox alignment="CENTER" spacing="10"
-                  style="-fx-background-color: #f9f9f9; -fx-padding: 12; -fx-border-color: #ccc; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;">
-                <ImageView fx:id="imgDollar" fitHeight="80" fitWidth="80">
-                    <image>
-                        <Image url="@../../res/bitcoin.png" />
-                    </image>
-                </ImageView>
-                <Label text="Price: 50000" style="-fx-font-weight: bold;" />
-                <Label text="Income Rate: 25%" />
-                <Button fx:id="buyBitcoin" onAction="#buyInvestment" text="Buy"
-                        style="-fx-background-color: #a5d6a7; -fx-text-fill: black; -fx-font-weight: bold; -fx-background-radius: 5;" />
-                <Label fx:id="bitcoinLabel" text="have: 1" />
-            </VBox>
-
-        </HBox>
-    </VBox>
-    <Rectangle fx:id="warningBox" visible="false" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="30.0" layoutX="150.0" layoutY="350.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
-    <Label fx:id="warningLabel"
-       layoutX="200" layoutY="350"
-       text=""
-       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: red;"
-       />
+	<Button fx:id="BackmainMap" layoutX="520.0" layoutY="10.0" onAction="#SwitchSceneHandler" prefHeight="30" prefWidth="60" style=" -fx-font-size: 14px; -fx-background-color: #DDD; -fx-border-radius: 5; -fx-background-radius: 5; -fx-text-fill: #4E342D;" text="Back" />
+	<!-- Money Display -->
+	<Label fx:id="moneyLabel" layoutX="20" layoutY="30" style=" -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4E342D;" text="Money: $150000" textFill="#4e342d" />
+	<!-- Investments Container -->
+	<HBox alignment="CENTER" layoutX="40" layoutY="80" spacing="50">
+	<!-- Gold Investment -->
+	<VBox alignment="CENTER" prefHeight="220" prefWidth="140" spacing="10" style=" -fx-background-color: #FFFAF3; -fx-border-color: #E0CDA0; -fx-border-radius: 8; -fx-background-radius: 8;">
+	<ImageView fx:id="imgGold" fitHeight="60" fitWidth="60">
+	<image>
+	<Image url="@../../res/gold.png" />
+	</image>
+	</ImageView>
+	<Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;" text="Price: 5000" textFill="#4e342d" />
+	<Label style="-fx-font-size: 12px; -fx-text-fill: #4E342D;" text="Income Rate: 5%" />
+	<Button fx:id="buyGold" onAction="#buyInvestment" prefHeight="30" prefWidth="100" style=" -fx-background-color: #FFD966; -fx-text-fill: #4E342D; -fx-font-weight: bold; -fx-background-radius: 6;" text="Buy" />
+	<Label fx:id="goldLabel" style="-fx-font-size: 12px; -fx-text-fill: #4E342D;" text="have: 0.00" />
+	</VBox>
+	<!-- Stock Investment -->
+	<VBox alignment="CENTER" prefHeight="220" prefWidth="140" spacing="10" style=" -fx-background-color: #FFFAF3; -fx-border-color: #E0CDA0; -fx-border-radius: 8; -fx-background-radius: 8;">
+	<ImageView fx:id="imgStock" fitHeight="60" fitWidth="60">
+	<image>
+	<Image url="@../../res/stock.png" />
+	</image>
+	</ImageView>
+	<Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;" text="Price: 500" textFill="#4e342d" />
+	<Label style="-fx-font-size: 12px; -fx-text-fill: #4E342D;" text="Income Rate: 1%" />
+	<Button fx:id="buyStock" onAction="#buyInvestment" prefHeight="30" prefWidth="100" style=" -fx-background-color: #FFD966; -fx-text-fill: #4E342D; -fx-font-weight: bold; -fx-background-radius: 6;" text="Buy" />
+	<Label fx:id="stockLabel" style="-fx-font-size: 12px; -fx-text-fill: #4E342D;" text="have: 0.00" />
+	</VBox>
+	<!-- Bitcoin Investment -->
+	<VBox alignment="CENTER" prefHeight="220" prefWidth="140" spacing="10" style=" -fx-background-color: #FFFAF3; -fx-border-color: #E0CDA0; -fx-border-radius: 8; -fx-background-radius: 8;">
+	
+	<ImageView fx:id="imgDollar" fitHeight="60" fitWidth="60">
+	<image>
+	<Image url="@../../res/bitcoin.png" />
+	</image>
+	</ImageView>
+	<Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4E342D;" text="Price: 50000" textFill="#4e342d" />
+	<Label style="-fx-font-size: 12px; -fx-text-fill: #4E342D;" text="Income Rate: 25%" />
+	<Button fx:id="buyBitcoin" onAction="#buyInvestment" prefHeight="30" prefWidth="100" style=" -fx-background-color: #FFD966; -fx-text-fill: #4E342D; -fx-font-weight: bold; -fx-background-radius: 6;" text="Buy" />
+	<Label fx:id="bitcoinLabel" style="-fx-font-size: 12px; -fx-text-fill: #4E342D;" text="have: 0.00" />
+	</VBox>
+	</HBox>
+	<!-- Warning Box -->
+	<Rectangle fx:id="warningBox" arcHeight="5" arcWidth="5" fill="#fffaf3" height="30" layoutX="150.0" layoutY="345.0" stroke="#e0cda0" strokeType="INSIDE" visible="false" width="300" />
+	<Label fx:id="warningLabel" layoutX="175.0" layoutY="347.0" style="-fx-font-size: 16px; " textFill="#4e342d" />
 </AnchorPane>

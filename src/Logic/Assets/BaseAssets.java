@@ -80,12 +80,12 @@ public class BaseAssets {
 		
 	}
 	
-	public void accelerate(Label WarningLabel, Rectangle WarningBox) {
+	public void accelerate(Label warningLabel, Rectangle warningBox) {
 		if (this.getAssetsType() == AssetsType.HOUSE) return ;
 		if (this.getAssetsState() != AssetsState.UNDER_CONSTRUCT) return ;
 		if (Player.getConstructionTools() <= 0) {
 			// Call Warning method (player don't have enough construction tools)
-			Utils.Warning.warning("player don't have enough construction tools",WarningLabel, WarningBox);
+			Utils.Warning.warning("player don't have enough construction tools",warningLabel, warningBox);
 			return ;
 		}
 		Player.setConstructionTools(Player.getConstructionTools() - 1);
