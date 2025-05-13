@@ -1,7 +1,5 @@
 package Logic.Assets;
 
-
-
 import Logic.Player.Player;
 import Logic.Type.RealEstateState;
 import Logic.Type.RealEstateType;
@@ -38,21 +36,22 @@ public class House extends BaseRealEstate implements Upgradable, Generable{
 	@Override
 	public void generate() {
 		// TODO Auto-generated method stub
-		if (this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT || this.getAssetsState() != RealEstateState.MAX_LEVEL) return ;
+		if (this.getRealEstateState() == RealEstateState.NOT_START) return ;
+		if (this.getRealEstateState() == RealEstateState.UNDER_CONSTRUCT) return ;
 		if (this.getCurrentLevel() == 1) {
-			Player.setWorkers(Player.getWorkers() + 10);
+			Player.setWorkers(Player.getWorkers() + 1);
 		}
 		else if (this.getCurrentLevel() == 2) {
-			Player.setWorkers(Player.getWorkers() + 40);
+			Player.setWorkers(Player.getWorkers() + 5);
 		}
 		else if (this.getCurrentLevel() == 3) {
-			Player.setWorkers(Player.getWorkers() + 50);
+			Player.setWorkers(Player.getWorkers() + 10);
 		}
 	}
 
 	@Override
 	public void upgrade(Label WarningLabel, Rectangle WarningBox) {
-		if ((this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 1)) return ;
+		if ((this.getRealEstateState() != RealEstateState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 1)) return ;
 		
 		if (Player.getMoney() < this.getRequireMoney() && Player.getWorkers() < this.getRequireWorker()) {
 			ClickSound.errorClick();

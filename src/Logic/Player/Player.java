@@ -8,8 +8,8 @@ import Logic.Item.ConstructionTools;
 import Logic.Type.InvestmentType;
 
 public class Player {
-	private static int money = 15;
-	private static int workers = 1000;
+	private static int money = 2000;
+	private static int workers = 100;
 	private static int constructionTools = 100;
 	
 	// getter and setter
@@ -20,7 +20,6 @@ public class Player {
 	public static void setMoney(int money) {
 		if (money < 0) money = 0;
 		Player.money = money;
-		// call function update money from Pooh
 	}
 
 	public static int getWorkers() {
@@ -30,7 +29,6 @@ public class Player {
 	public static void setWorkers(int workers) {
 		if (workers < 0) workers = 0;
 		Player.workers = workers;
-		// call function update worker
 	}
 
 	public static int getConstructionTools() {
@@ -40,7 +38,6 @@ public class Player {
 	public static void setConstructionTools(int constructionTools) {
 		if (constructionTools < 0) constructionTools = 0;
 		Player.constructionTools = constructionTools;
-		// call function update construction tools
 	}
 	
 	

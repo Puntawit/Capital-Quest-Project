@@ -7,7 +7,7 @@ import javafx.scene.shape.Rectangle;
 
 public class Worker extends BaseItem{
 	private static Worker instance;
-	private static final int PRICE = 500;
+	private static final int PRICE = 400;
 	
 	public Worker() {
 		super(PRICE);

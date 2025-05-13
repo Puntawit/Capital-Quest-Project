@@ -7,7 +7,7 @@ import javafx.scene.shape.Rectangle;
 
 public class ConstructionTools extends BaseItem{
 	private static ConstructionTools instance;
-	private static final int PRICE = 200;
+	private static final int PRICE = 500;
 	
 	public ConstructionTools() {
 		super(PRICE);

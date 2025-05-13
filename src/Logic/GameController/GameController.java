@@ -27,7 +27,7 @@ public class GameController {
 	private static int currentDayMoney;
 	private static boolean isEndGame;
 
-	private static Map<RealEstateType, BaseRealEstate> assets = new HashMap<>();
+	private static Map<RealEstateType, BaseRealEstate> realEstates = new HashMap<>();
 	private static Map<InvestmentType, InvestmentAssets> investment = new HashMap();
 	
 	public static void updateAssets(RealEstateType type,Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
@@ -48,27 +48,27 @@ public class GameController {
 			default:
 				break;
 		}
-		if (asset != null && assets.get(type) != null) {
-			asset.updateData(assets.get(type));			
-			assets.put(type, asset);
+		if (asset != null && realEstates.get(type) != null) {
+			asset.updateData(realEstates.get(type));			
+			realEstates.put(type, asset);
 		}
 	}
 	
 	public static void initAssets(RealEstateType type,Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
 		if (type == RealEstateType.FACTORY) {
-			assets.put(type, new Factory(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
+			realEstates.put(type, new Factory(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 		if (type == RealEstateType.HOUSE) {
-			assets.put(type, new House(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
+			realEstates.put(type, new House(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 		if (type == RealEstateType.MARKET) {
-			assets.put(type, new Market(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
+			realEstates.put(type, new Market(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 		if (type == RealEstateType.SANCTUARY) {
-			assets.put(type, new Sanctuary(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
+			realEstates.put(type, new Sanctuary(constructuctionButton, upgradeButton, accelerationButton, imageLevel1, imageLevel2, imageLevel3, assetPosition));
 			return ;
 		}
 	}
@@ -96,11 +96,13 @@ public class GameController {
 	
 	public static void endDay() {
 		// update the state of Assets
-		for (BaseRealEstate asset: assets.values()) {
-			asset.updateConstructionState();
+		for (BaseRealEstate realEstate: realEstates.values()) {
+			realEstate.updateConstructionState();
 			// give profit and generate
-			if (asset instanceof Profitable) ((Profitable) asset).giveIncome();
-			if (asset instanceof Generable) ((Generable) asset).generate();
+			if (realEstate instanceof Profitable) ((Profitable) realEstate).giveIncome();
+			if (realEstate instanceof Generable) {
+				((Generable) realEstate).generate();
+			}
 		}
 		
 		// update the assets
@@ -141,12 +143,12 @@ public class GameController {
 		GameController.currentDayMoney = currentDayMoney;
 	}
 
-	public static Map<RealEstateType, BaseRealEstate> getAssets() {
-		return assets;
+	public static Map<RealEstateType, BaseRealEstate> getRealEstates() {
+		return realEstates;
 	}
 
-	public static void setAssets(Map<RealEstateType, BaseRealEstate> assets) {
-		GameController.assets = assets;
+	public static void setRealEstates(Map<RealEstateType, BaseRealEstate> assets) {
+		GameController.realEstates = assets;
 	}
 
 	public static InvestmentAssets getInvestment(InvestmentType investmentType) {

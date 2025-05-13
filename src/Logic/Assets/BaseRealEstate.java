@@ -43,22 +43,28 @@ public class BaseRealEstate {
 	
 	public void render() {
 		this.getCurrentImage().setVisible(true);
-		if (this.getAssetsState() == RealEstateState.NOT_START) {
+		if (this.getRealEstateState() == RealEstateState.NOT_START) {
 			this.getConstructuctionButton().setVisible(true);
 			this.getUpgradeButton().setVisible(false);
 			this.getAccelerationButton().setVisible(false);
 			return;
 		}
-		else if (this.getAssetsState() == RealEstateState.UNDER_CONSTRUCT) {
+		else if (this.getRealEstateState() == RealEstateState.UNDER_CONSTRUCT) {
 			this.getCurrentImage().setImage(UNDER_CONSTRUCT_IMAGE);;
 			this.getConstructuctionButton().setVisible(false);
 			this.getUpgradeButton().setVisible(false);
 			this.getAccelerationButton().setVisible(true);
 			return;
 		}
+		else if (this.getRealEstateState() == RealEstateState.MAX_LEVEL) {
+			this.getConstructuctionButton().setVisible(false);
+			this.getUpgradeButton().setVisible(false);
+			this.getAccelerationButton().setVisible(false);
+			return;			
+		}
 		this.getConstructuctionButton().setVisible(false);
 		this.getAccelerationButton().setVisible(false);
-		if ((this instanceof Upgradable) && (this.getAssetsState() != RealEstateState.MAX_LEVEL)) {
+		if ((this instanceof Upgradable) && (this.getRealEstateState() != RealEstateState.MAX_LEVEL)) {
 			this.getUpgradeButton().setVisible(true);
 			return;
 		}
@@ -66,8 +72,8 @@ public class BaseRealEstate {
 	}
 	
 	public void build(Label warningLabel, Rectangle warningBox) {
-		if (this.getAssetsType() == RealEstateType.HOUSE) return ;
-		if (this.getAssetsState() != RealEstateState.NOT_START) {			
+		if (this.getRealEstateType() == RealEstateType.HOUSE) return ;
+		if (this.getRealEstateState() != RealEstateState.NOT_START) {			
 			return;
 		}
 		if (Player.getMoney() < this.getPrice()) {
@@ -83,8 +89,8 @@ public class BaseRealEstate {
 	}
 	
 	public void accelerate(Label warningLabel, Rectangle warningBox) {
-		if (this.getAssetsType() == RealEstateType.HOUSE) return ;
-		if (this.getAssetsState() != RealEstateState.UNDER_CONSTRUCT) return ;
+		if (this.getRealEstateType() == RealEstateType.HOUSE) return ;
+		if (this.getRealEstateState() != RealEstateState.UNDER_CONSTRUCT) return ;
 		if (Player.getConstructionTools() <= 0) {
 			// Call Warning method (player don't have enough construction tools)
 			ClickSound.errorClick();
@@ -103,7 +109,7 @@ public class BaseRealEstate {
 	
 	// call after end day
 	public void updateConstructionState() {
-		if (this.getAssetsState() != RealEstateState.UNDER_CONSTRUCT) return ;		
+		if (this.getRealEstateState() != RealEstateState.UNDER_CONSTRUCT) return ;		
 		this.setConstructionTime(this.getConstructionTime() - 1);
 		if (this.getConstructionTime() == 0) {
 			this.setRealEstateState(RealEstateState.FINISH_CONSTRUCT);
@@ -114,19 +120,19 @@ public class BaseRealEstate {
 	}
 	
 	public void updateData(BaseRealEstate other) {
-		this.setRealEstateState(other.getAssetsState());
+		this.setRealEstateState(other.getRealEstateState());
 		this.setConstructionTime(other.getConstructionTime());	
 		this.getCurrentImage().setImage(other.getCurrentImage().getImage());
 	}
 	
 	// getter and setter
-	public RealEstateType getAssetsType() {
+	public RealEstateType getRealEstateType() {
 		return realEstateType;
 	}
-	public void setRealEstateType(RealEstateType assetsType) {
+	public void setRealEstateType(RealEstateType assetsType) {//
 		this.realEstateType = assetsType;
 	}
-	public RealEstateState getAssetsState() {
+	public RealEstateState getRealEstateState() {
 		return realEstateState;
 	}
 	public void setRealEstateState(RealEstateState assetsState) {

@@ -22,8 +22,8 @@ public class Sanctuary extends BaseRealEstate implements Generable{
 	@Override
 	public void generate() {
 		// TODO Auto-generated method stub
-		if (this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT || this.getAssetsState() != RealEstateState.MAX_LEVEL) return ;
-				
+		if (this.getRealEstateState() == RealEstateState.NOT_START) return ;
+		if (this.getRealEstateState() == RealEstateState.UNDER_CONSTRUCT) return ;
 		GameController.setCurrentDayMoney( GameController.getCurrentDayMoney() * 2);
 	}
 

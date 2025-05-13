@@ -90,14 +90,14 @@ public class MainMap {
     }
     
     public void initButton() {
-    	upgradehousebutton.setOnAction(e -> upgrade(GameController.getAssets().get(RealEstateType.HOUSE)));
-    	upgradefactorybutton.setOnAction(e -> upgrade(GameController.getAssets().get(RealEstateType.FACTORY)));
-    	acceleratefactorybutton.setOnAction(e -> accerlerate(GameController.getAssets().get(RealEstateType.FACTORY)));
-    	acceleratemarketbutton.setOnAction(e -> accerlerate(GameController.getAssets().get(RealEstateType.MARKET)));
-    	accelerateSanctuarybutton.setOnAction(e -> accerlerate(GameController.getAssets().get(RealEstateType.SANCTUARY)));
-    	constructfactorybutton.setOnAction(e -> construct(GameController.getAssets().get(RealEstateType.FACTORY)));
-    	constructmarketbutton.setOnAction(e -> construct(GameController.getAssets().get(RealEstateType.MARKET)));
-    	constructSanctuarybutton.setOnAction(e -> construct(GameController.getAssets().get(RealEstateType.SANCTUARY)));    	
+    	upgradehousebutton.setOnAction(e -> upgrade(GameController.getRealEstates().get(RealEstateType.HOUSE)));
+    	upgradefactorybutton.setOnAction(e -> upgrade(GameController.getRealEstates().get(RealEstateType.FACTORY)));
+    	acceleratefactorybutton.setOnAction(e -> accerlerate(GameController.getRealEstates().get(RealEstateType.FACTORY)));
+    	acceleratemarketbutton.setOnAction(e -> accerlerate(GameController.getRealEstates().get(RealEstateType.MARKET)));
+    	accelerateSanctuarybutton.setOnAction(e -> accerlerate(GameController.getRealEstates().get(RealEstateType.SANCTUARY)));
+    	constructfactorybutton.setOnAction(e -> construct(GameController.getRealEstates().get(RealEstateType.FACTORY)));
+    	constructmarketbutton.setOnAction(e -> construct(GameController.getRealEstates().get(RealEstateType.MARKET)));
+    	constructSanctuarybutton.setOnAction(e -> construct(GameController.getRealEstates().get(RealEstateType.SANCTUARY)));    	
     }
     
     public void upgrade(BaseRealEstate assets) {
@@ -109,7 +109,7 @@ public class MainMap {
     }
     
     public void render() {
-    	for (BaseRealEstate asset : GameController.getAssets().values()) {
+    	for (BaseRealEstate asset : GameController.getRealEstates().values()) {
     		asset.render();
     	}
     }

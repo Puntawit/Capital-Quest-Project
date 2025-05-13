@@ -25,10 +25,10 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 	private int requireMoney;
 
 	public Factory(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
-		super(RealEstateType.FACTORY, RealEstateState.NOT_START, 8, 1500, new ImageView(), constructuctionButton, upgradeButton,
+		super(RealEstateType.FACTORY, RealEstateState.NOT_START, 6, 1500, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
-		this.setIncome(200);
+		this.setIncome(250);
 		this.setCurrentLevel(0);
 		this.setRequireWorker(50);
 		this.setRequireMoney(1000);
@@ -40,15 +40,18 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 
 	@Override
 	public void generate() {
-		if (this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT || this.getAssetsState() != RealEstateState.MAX_LEVEL) return ;
+		if (this.getRealEstateState() == RealEstateState.NOT_START) return ;
+		if (this.getRealEstateState() == RealEstateState.UNDER_CONSTRUCT) return ;
 		if (this.getCurrentLevel() == 1) {
-			Player.setConstructionTools(Player.getConstructionTools() + 30);
+			Player.setConstructionTools(Player.getConstructionTools() + 1);
 		}
 		else if (this.getCurrentLevel() == 2) {
-			Player.setConstructionTools(Player.getConstructionTools() + 40);
+			this.setIncome(500);
+			Player.setConstructionTools(Player.getConstructionTools() + 2);
 		}
 		if (this.getCurrentLevel() == 3) {
-			Player.setConstructionTools(Player.getConstructionTools() + 50);
+			this.setIncome(1000);
+			Player.setConstructionTools(Player.getConstructionTools() + 3);
 		}
 	}
 
@@ -83,7 +86,7 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 
 	@Override
 	public void upgrade(Label WarningLabel, Rectangle WarningBox) {
-		if ((this.getAssetsState() != RealEstateState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 0)) return ;
+		if ((this.getRealEstateState() != RealEstateState.FINISH_CONSTRUCT) || (this.getCurrentLevel() >= this.MAX_LEVEL) || (this.getCurrentLevel() < 0)) return ;
 		
 		if (Player.getMoney() < this.getRequireMoney() && Player.getWorkers() < this.getRequireWorker()) {
 			ClickSound.errorClick();
@@ -121,9 +124,14 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 	
 	@Override
 	public void updateConstructionState() {
-		super.updateConstructionState();
+		if (this.getRealEstateState() != RealEstateState.UNDER_CONSTRUCT) return ;		
+		this.setConstructionTime(this.getConstructionTime() - 1);
 		if (this.getConstructionTime() == 0) {
-			this.setCurrentLevel(getCurrentLevel()+1);			
+			this.setRealEstateState(RealEstateState.FINISH_CONSTRUCT);
+//			this.getCurrentImage().setImage(this.getImageLevel(1).getImage());
+			this.setCurrentLevel(1);
+			this.getCurrentImage().setVisible(false);
+			this.setCurrentImage(this.getImageLevel(1));
 		}
 	}
 

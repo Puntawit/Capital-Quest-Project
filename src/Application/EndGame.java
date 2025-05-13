@@ -15,12 +15,6 @@ public class EndGame {
     }
 
     @FXML
-    private void handleMainPage(ActionEvent event) {
-        // Switch back to the main map scene
-        Main.SwitchScene("mainMapPage.fxml");
-    }
-
-    @FXML
     private void handleExit(ActionEvent event) {
         // Exit the application
         System.exit(0);
