@@ -12,10 +12,10 @@ public class Market extends BaseRealEstate implements Profitable{
 	private int income;
 	
 	public Market(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
-		super(RealEstateType.MARKET, RealEstateState.NOT_START, 4, 1000, new ImageView(), constructuctionButton, upgradeButton,
+		super(RealEstateType.MARKET, RealEstateState.NOT_START, 5, 30000, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
-		this.setIncome(200);
+		this.setIncome(6500);
 		this.addImageLevel(imageLevel1);
 		this.setCurrentImage(assetPosition);
 	}
@@ -36,7 +36,7 @@ public class Market extends BaseRealEstate implements Profitable{
 	@Override
 	public void giveIncome() {
 		// TODO Auto-generated method stub
-		Player.setMoney(Player.getMoney() + this.getIncome());
+		if(this.getRealEstateState() == RealEstateState.FINISH_CONSTRUCT) Player.setMoney(Player.getMoney() + this.getIncome());
 	}
 	
 }

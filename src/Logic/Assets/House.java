@@ -24,7 +24,7 @@ public class House extends BaseRealEstate implements Upgradable, Generable{
 				accelerationButton); // level1OfHouse, constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
 		this.setCurrentLevel(1);
-		this.setRequireMoney(1000);
+		this.setRequireMoney(1500);
 		this.setRequireWorker(30);
 		this.addImageLevel(imageLevel1);
 		this.addImageLevel(imageLevel2);
@@ -42,10 +42,12 @@ public class House extends BaseRealEstate implements Upgradable, Generable{
 			Player.setWorkers(Player.getWorkers() + 1);
 		}
 		else if (this.getCurrentLevel() == 2) {
+			this.setRequireMoney(5000);
+			this.setRequireWorker(50);
 			Player.setWorkers(Player.getWorkers() + 5);
 		}
 		else if (this.getCurrentLevel() == 3) {
-			Player.setWorkers(Player.getWorkers() + 10);
+			Player.setWorkers(Player.getWorkers() + 15);
 		}
 	}
 

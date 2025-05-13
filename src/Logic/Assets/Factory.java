@@ -20,13 +20,13 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 	private int requireMoney;
 
 	public Factory(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3 , ImageView assetPosition) {
-		super(RealEstateType.FACTORY, RealEstateState.NOT_START, 6, 1500, new ImageView(), constructuctionButton, upgradeButton,
+		super(RealEstateType.FACTORY, RealEstateState.NOT_START, 4, 2000, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); // constructuctionButton, upgradeButton, accelerationButton from Pooh
 		// TODO Auto-generated constructor stub
-		this.setIncome(250);
+		this.setIncome(1000);
 		this.setCurrentLevel(0);
-		this.setRequireWorker(50);
-		this.setRequireMoney(1000);
+		this.setRequireWorker(20);
+		this.setRequireMoney(2000);
 		this.addImageLevel(imageLevel1); // from 
 		this.addImageLevel(imageLevel2); 
 		this.addImageLevel(imageLevel3); 
@@ -41,11 +41,13 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 			Player.setConstructionTools(Player.getConstructionTools() + 1);
 		}
 		else if (this.getCurrentLevel() == 2) {
-			this.setIncome(500);
+			this.setIncome(3000);
+			this.setRequireWorker(50);
+			this.setRequireMoney(15000);
 			Player.setConstructionTools(Player.getConstructionTools() + 2);
 		}
 		if (this.getCurrentLevel() == 3) {
-			this.setIncome(1000);
+			this.setIncome(7500);
 			Player.setConstructionTools(Player.getConstructionTools() + 3);
 		}
 	}
@@ -54,7 +56,6 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 	public int getMAX_LEVEL() {
 		return this.MAX_LEVEL;
 	}
-
 
 	@Override
 	public int getRequireWorker() {
@@ -162,7 +163,7 @@ public class Factory extends BaseRealEstate implements Profitable, Upgradable, G
 	@Override
 	public void giveIncome() {
 		// TODO Auto-generated method stub
-		Player.setMoney(Player.getMoney() + this.getIncome());
+		if(this.getRealEstateState() == RealEstateState.FINISH_CONSTRUCT || this.getRealEstateState() == RealEstateState.MAX_LEVEL) Player.setMoney(Player.getMoney() + this.getIncome());
 	}
 	
 	@Override

@@ -10,7 +10,7 @@ import javafx.scene.image.ImageView;
 public class Sanctuary extends BaseRealEstate implements Generable{
 
 	public Sanctuary(Button constructuctionButton, Button upgradeButton, Button accelerationButton, ImageView imageLevel1, ImageView imageLevel2, ImageView imageLevel3, ImageView assetPosition) {
-		super(RealEstateType.SANCTUARY, RealEstateState.NOT_START, 5, 1100, new ImageView(), constructuctionButton, upgradeButton,
+		super(RealEstateType.SANCTUARY, RealEstateState.NOT_START, 7, 45000, new ImageView(), constructuctionButton, upgradeButton,
 				accelerationButton); 
 		// TODO Auto-generated constructor stub
 		this.addImageLevel(imageLevel1);
@@ -22,7 +22,7 @@ public class Sanctuary extends BaseRealEstate implements Generable{
 		// TODO Auto-generated method stub
 		if (this.getRealEstateState() == RealEstateState.NOT_START) return ;
 		if (this.getRealEstateState() == RealEstateState.UNDER_CONSTRUCT) return ;
-		GameController.setCurrentDayMoney( GameController.getCurrentDayMoney() * 2);
+		GameController.setCurrentDayMoney((int)(GameController.getCurrentDayMoney() * 1.5));
 	}
 
 }

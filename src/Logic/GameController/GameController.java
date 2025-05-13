@@ -84,9 +84,9 @@ public class GameController {
 	static {
 		currentDay = 1;
 		currentDayMoney = 1000;
-		investment.put(InvestmentType.CRYPTOCURRENCY, new InvestmentAssets(InvestmentType.CRYPTOCURRENCY, 700, 3));
-		investment.put(InvestmentType.GOLD, new InvestmentAssets(InvestmentType.GOLD, 500, 2));
-		investment.put(InvestmentType.STOCK, new InvestmentAssets(InvestmentType.STOCK, 1000, 4));
+		investment.put(InvestmentType.GOLD, new InvestmentAssets(InvestmentType.GOLD, 10000, 3));
+		investment.put(InvestmentType.STOCK, new InvestmentAssets(InvestmentType.STOCK, 30000, 10));
+		investment.put(InvestmentType.CRYPTOCURRENCY, new InvestmentAssets(InvestmentType.CRYPTOCURRENCY, 50000, 15));
 	}
 	
 	public static void giveDayCurrentMoney() {
@@ -111,6 +111,7 @@ public class GameController {
 		}
 		
 		// update player's money
+		System.out.println(GameController.getCurrentDayMoney());
 		GameController.giveDayCurrentMoney();
 		GameController.setCurrentDay(GameController.getCurrentDay() + 1);
 		
@@ -122,9 +123,6 @@ public class GameController {
 				invest.giveInvestValue();
 			}
 		}
-		
-		
-		
 	}
 
 	public static int getCurrentDay() {
